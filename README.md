@@ -97,7 +97,7 @@ npm run preview
 
 ### Vercel Deployment
 
-This project is configured for Vercel deployment. Before deploying:
+This project uses Vite and Vercel will auto-detect the framework automatically.
 
 1. **Set Environment Variable in Vercel Dashboard:**
    - Go to your Vercel project dashboard → Settings → Environment Variables
@@ -115,6 +115,8 @@ vercel
    - Import the repository in Vercel dashboard
    - Configure the `VITE_API_BASE_URL` environment variable in project settings
    - Deploy automatically on push to main branch
+
+Vercel will automatically detect the Vite framework and use the default `dist` output directory.
 
 **⚠️ Important:** The frontend requires a deployed Spring Boot backend to function. Without a running backend API, authentication and data features will not work.
 
