@@ -2,7 +2,6 @@
   "name": "uptimewatch",
   "version": "1.0.0",
   "description": "Software to check and automate the uptime check of your website",
-  "main": "index.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
