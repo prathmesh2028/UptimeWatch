@@ -67,7 +67,11 @@ cp .env.example .env
 
 4. Configure your API base URL in `.env`:
 ```env
+# For local development
 VITE_API_BASE_URL=http://localhost:8080/api
+
+# For production (when backend is deployed)
+VITE_API_BASE_URL=https://your-backend-api.com/api
 ```
 
 ## 🏃 Running the Application
@@ -89,7 +93,83 @@ Build output will be in the `dist/` directory.
 npm run preview
 ```
 
-## 📁 Project Structure
+## 🌐 Deployment
+
+### Vercel Deployment
+
+This project is configured for Vercel deployment. Before deploying:
+
+1. **Set Environment Variable in Vercel:**
+   - Go to your Vercel project settings
+   - Add environment variable: `VITE_API_BASE_URL`
+   - Value: Your deployed backend API URL (e.g., `https://your-backend-api.com/api`)
+
+2. **Deploy via Vercel CLI:**
+```bash
+npm install -g vercel
+vercel
+```
+
+3. **Or connect your GitHub repository to Vercel:**
+   - Import the repository in Vercel dashboard
+   - Configure the `VITE_API_BASE_URL` environment variable
+   - Deploy automatically on push
+
+**⚠️ Important:** The frontend requires a deployed Spring Boot backend to function. Without a running backend API, authentication and data features will not work.
+
+### Other Platforms
+
+The application can be deployed to any static hosting service:
+- Netlify
+- GitHub Pages
+- AWS S3 + CloudFront
+- Firebase Hosting
+
+Ensure the `VITE_API_BASE_URL` environment variable is set to your backend API URL.
+
+## � Troubleshooting
+
+### UI Doesn't Work on Vercel
+
+**Problem:** The UI loads but authentication or API calls fail.
+
+**Solutions:**
+
+1. **Environment Variable Not Set:**
+   - Go to Vercel project dashboard → Settings → Environment Variables
+   - Add `VITE_API_BASE_URL` with your backend API URL
+   - Redeploy the project
+
+2. **Backend Not Deployed:**
+   - The frontend requires a running Spring Boot backend
+   - Deploy your backend first (Heroku, AWS, Railway, etc.)
+   - Update `VITE_API_BASE_URL` to the deployed backend URL
+
+3. **CORS Issues:**
+   - Ensure your Spring Boot backend allows CORS from your Vercel domain
+   - Configure Spring Security with:
+   ```java
+   corsConfiguration.setAllowedOrigins(List.of("https://your-vercel-app.vercel.app"));
+   corsConfiguration.setAllowCredentials(true);
+   ```
+
+4. **API Endpoint Not Accessible:**
+   - Verify your backend is running and accessible
+   - Test the API endpoint directly (e.g., `https://your-backend-api.com/api/auth/me`)
+   - Check backend logs for errors
+
+### Local Development Works But Deployment Fails
+
+**Problem:** Works locally but fails on Vercel.
+
+**Solutions:**
+
+1. Check that `VITE_API_BASE_URL` is not pointing to `localhost`
+2. Ensure backend is deployed and accessible from the internet
+3. Verify CORS configuration includes your Vercel domain
+4. Check browser console for specific error messages
+
+## �📁 Project Structure
 
 ```
 UptimeWatch/
