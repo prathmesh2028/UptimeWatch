@@ -3,11 +3,5 @@
   "outputDirectory": "dist",
   "devCommand": "npm run dev",
   "installCommand": "npm install",
-  "framework": "vite",
-  "env": {
-    "VITE_API_BASE_URL": {
-      "description": "Backend API base URL",
-      "value": "https://your-backend-api.com/api"
-    }
-  }
+  "framework": "vite"
 }

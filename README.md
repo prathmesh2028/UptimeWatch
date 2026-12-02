@@ -99,10 +99,11 @@ npm run preview
 
 This project is configured for Vercel deployment. Before deploying:
 
-1. **Set Environment Variable in Vercel:**
-   - Go to your Vercel project settings
+1. **Set Environment Variable in Vercel Dashboard:**
+   - Go to your Vercel project dashboard → Settings → Environment Variables
    - Add environment variable: `VITE_API_BASE_URL`
    - Value: Your deployed backend API URL (e.g., `https://your-backend-api.com/api`)
+   - Select appropriate environments (Production, Preview, Development)
 
 2. **Deploy via Vercel CLI:**
 ```bash
@@ -112,8 +113,8 @@ vercel
 
 3. **Or connect your GitHub repository to Vercel:**
    - Import the repository in Vercel dashboard
-   - Configure the `VITE_API_BASE_URL` environment variable
-   - Deploy automatically on push
+   - Configure the `VITE_API_BASE_URL` environment variable in project settings
+   - Deploy automatically on push to main branch
 
 **⚠️ Important:** The frontend requires a deployed Spring Boot backend to function. Without a running backend API, authentication and data features will not work.
 
