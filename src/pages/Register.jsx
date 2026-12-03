@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import Logo from '../components/ui/Logo'
@@ -7,12 +7,13 @@ import Input from '../components/ui/Input'
 import PasswordInput from '../components/ui/PasswordInput'
 import Button from '../components/ui/Button'
 import Checkbox from '../components/ui/Checkbox'
+import Spinner from '../components/ui/Spinner'
 import { validateEmail, validatePassword, calculatePasswordStrength, validateFullName } from '../utils/validation'
 
 const Register = () => {
-  const navigate = useNavigate()
-  const { register } = useAuth()
+  const { register, isAuthenticated, isLoading: authLoading } = useAuth()
   const { success, error: showError } = useToast()
+  const navigate = useNavigate()
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -79,8 +80,8 @@ const Register = () => {
 
     try {
       await register(formData.fullName, formData.email, formData.password)
-      success('Account created successfully! Please sign in.')
-      navigate('/login')
+      success('Account created successfully!', 3000)
+      navigate('/dashboard', { replace: true })
     } catch (err) {
       if (err.response?.status === 409) {
         showError('An account with this email already exists')
@@ -107,6 +108,20 @@ const Register = () => {
     }
   }
 
+  // Wait for the auth restoration check before deciding where to send the user.
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-navy-50 via-white to-electric-50 flex items-center justify-center">
+        <Spinner size="lg" />
+      </div>
+    )
+  }
+
+  // Already authenticated (restored session or just registered): go to dashboard.
+  if (isAuthenticated) {
+    return <Navigate to="/dashboard" replace />
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-navy-50 via-white to-electric-50 flex">
       <div className="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
@@ -114,6 +129,7 @@ const Register = () => {
           <div className="flex justify-center mb-8">
             <Logo size="lg" />
           </div>
+
           <h2 className="text-center text-3xl font-bold text-navy-900">
             Create your account
           </h2>

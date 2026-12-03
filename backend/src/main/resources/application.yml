@@ -1,0 +1,37 @@
+server:
+  port: 8080
+  tomcat:
+    max-http-header-size: 262144
+
+spring:
+  application:
+    name: uptimewatch-backend
+
+  # NO DATABASE CONFIGURATION IN THIS PHASE
+  # Supabase integration will be added in a future phase
+
+# JWT Configuration
+jwt:
+  secret: ${UPTIMEWATCH_JWT_SECRET}
+  expiration: 1800000 # 30 minutes in milliseconds
+
+# Application configuration
+app:
+  cors:
+    # Comma-separated list of allowed frontend origins (exact match, credentials enabled)
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:3001}
+  auth:
+    cookie:
+      # Set APP_COOKIE_SECURE=true and APP_COOKIE_SAME_SITE=None for cross-site
+      # deployments over HTTPS (e.g. frontend on Vercel, backend on another domain).
+      # SameSite=None requires Secure=true.
+      secure: ${APP_COOKIE_SECURE:false}
+      same-site: ${APP_COOKIE_SAME_SITE:Lax}
+
+# Logging configuration
+logging:
+  level:
+    com.uptimewatch: DEBUG
+    org.springframework.security: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

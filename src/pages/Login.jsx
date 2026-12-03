@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import Logo from '../components/ui/Logo'
@@ -7,12 +7,13 @@ import Input from '../components/ui/Input'
 import PasswordInput from '../components/ui/PasswordInput'
 import Button from '../components/ui/Button'
 import Checkbox from '../components/ui/Checkbox'
+import Spinner from '../components/ui/Spinner'
 import { Activity, BarChart3, Clock, Shield } from 'lucide-react'
 
 const Login = () => {
+  const { login, isAuthenticated, isLoading: authLoading } = useAuth()
+  const { error: showError, success } = useToast()
   const navigate = useNavigate()
-  const { login } = useAuth()
-  const { error: showError } = useToast()
 
   const [formData, setFormData] = useState({
     email: '',
@@ -51,7 +52,8 @@ const Login = () => {
 
     try {
       await login(formData.email, formData.password)
-      navigate('/dashboard')
+      success('Logged in successfully!', 3000)
+      navigate('/dashboard', { replace: true })
     } catch (err) {
       if (err.response?.status === 401) {
         showError('Invalid email or password')
@@ -80,6 +82,20 @@ const Login = () => {
     }
   }
 
+  // Wait for the auth restoration check before deciding where to send the user.
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-navy-50 via-white to-electric-50 flex items-center justify-center">
+        <Spinner size="lg" />
+      </div>
+    )
+  }
+
+  // Already authenticated (restored session or just logged in): go to dashboard.
+  if (isAuthenticated) {
+    return <Navigate to="/dashboard" replace />
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-navy-50 via-white to-electric-50 flex">
       <div className="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
@@ -87,6 +103,7 @@ const Login = () => {
           <div className="flex justify-center mb-8">
             <Logo size="lg" />
           </div>
+
           <h2 className="text-center text-3xl font-bold text-navy-900">
             Welcome back
           </h2>

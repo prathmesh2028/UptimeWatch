@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react'
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react'
 import authService from '../services/authService'
 
 const AuthContext = createContext(null)
@@ -7,39 +7,60 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
+  const [authError, setAuthError] = useState(null)
+  const initRef = useRef(null)
 
-  useEffect(() => {
-    checkAuth()
-  }, [])
+  const clearAuthState = () => {
+    setUser(null)
+    setIsAuthenticated(false)
+  }
 
-  const checkAuth = async () => {
+  const checkAuth = useCallback(async () => {
+    setIsLoading(true)
+    setAuthError(null)
     try {
-      // For Spring Boot cookie-based authentication with HttpOnly cookies,
-      // the backend validates JWT tokens via cookies.
-      // We simply check if the current session is valid by calling getCurrentUser.
-      const userData = await authService.getCurrentUser()
-      setUser(userData)
-      setIsAuthenticated(true)
+      // Cookie-based auth: the HttpOnly JWT cookie is sent automatically
+      // (withCredentials: true). Spring Security validates it and /auth/me
+      // returns { authenticated: true, user: {...} }.
+      const data = await authService.getCurrentUser()
+      if (data?.authenticated && data?.user) {
+        setUser(data.user)
+        setIsAuthenticated(true)
+      } else {
+        clearAuthState()
+      }
     } catch (error) {
-      console.error('Auth check failed:', error)
-      // For cookie-based auth, localStorage should not store tokens.
-      // The backend handles session management via HttpOnly cookies.
-      // Commented out localStorage operations as we transition to cookie-based auth.
-      // localStorage.removeItem('token')
-      // localStorage.removeItem('user')
+      const status = error.response?.status
+      if (status === 401 || status === 403) {
+        // Definitive answer from the backend: no valid session.
+        clearAuthState()
+      } else {
+        // Network failure or server error: this is NOT a logout.
+        // Keep auth state untouched and surface the error so the UI can
+        // offer a retry instead of silently treating the user as logged out.
+        setAuthError(
+          error.response
+            ? `Authentication check failed (HTTP ${status})`
+            : 'Unable to reach the server. Please check your connection.'
+        )
+      }
     } finally {
       setIsLoading(false)
     }
-  }
+  }, [])
+
+  // Run the auth check once on application startup.
+  // The ref guards against React StrictMode double-invoking effects in dev.
+  useEffect(() => {
+    if (!initRef.current) {
+      initRef.current = checkAuth()
+    }
+  }, [checkAuth])
 
   const login = async (email, password) => {
     const data = await authService.login(email, password)
-    // For Spring Boot cookie-based authentication with HttpOnly cookies,
-    // the backend sets the JWT token in an HttpOnly cookie.
-    // We do not store tokens in localStorage for security.
-    // Commented out localStorage operations as we transition to cookie-based auth.
-    // localStorage.setItem('token', data.token)
-    // localStorage.setItem('user', JSON.stringify(data.user))
+    // Backend sets the JWT in an HttpOnly cookie; no token storage in JS.
+    setAuthError(null)
     setUser(data.user)
     setIsAuthenticated(true)
     return data
@@ -47,21 +68,24 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (fullName, email, password) => {
     const data = await authService.register(fullName, email, password)
+    // Backend automatically authenticates after registration
+    setAuthError(null)
+    setUser(data.user)
+    setIsAuthenticated(true)
     return data
   }
 
   const logout = async () => {
     await authService.logout()
-    setUser(null)
-    setIsAuthenticated(false)
-    // For cookie-based auth, the backend handles session invalidation via cookies.
-    // localStorage cleanup is not needed as we don't store tokens there.
+    clearAuthState()
+    setAuthError(null)
   }
 
   const value = {
     user,
     isAuthenticated,
     isLoading,
+    authError,
     login,
     register,
     logout,

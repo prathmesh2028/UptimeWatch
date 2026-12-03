@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Maven / Spring Boot
+target/
+HELP.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

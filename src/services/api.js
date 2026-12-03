@@ -9,6 +9,10 @@ const apiClient = axios.create({
   },
   timeout: 10000,
   withCredentials: true,
+  // Spring Security's CookieCsrfTokenRepository uses these exact names.
+  xsrfCookieName: 'XSRF-TOKEN',
+  xsrfHeaderName: 'X-XSRF-TOKEN',
+  withXSRFToken: true,
 })
 
 apiClient.interceptors.request.use(
@@ -30,11 +34,8 @@ apiClient.interceptors.request.use(
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
-      // For cookie-based auth, Spring Security handles token expiration.
-      // Redirect to login on 401 Unauthorized.
-      window.location.href = '/login'
-    }
+    // Remove automatic redirect to prevent infinite loop
+    // The component will handle 401 errors appropriately
     return Promise.reject(error)
   }
 )
