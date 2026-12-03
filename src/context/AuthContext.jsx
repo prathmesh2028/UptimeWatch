@@ -57,8 +57,8 @@ export const AuthProvider = ({ children }) => {
     }
   }, [checkAuth])
 
-  const login = async (email, password) => {
-    const data = await authService.login(email, password)
+  const login = async (email, password, rememberMe = false) => {
+    const data = await authService.login(email, password, rememberMe)
     // Backend sets the JWT in an HttpOnly cookie; no token storage in JS.
     setAuthError(null)
     setUser(data.user)

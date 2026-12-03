@@ -1,8 +1,8 @@
 import apiClient from './api'
 
 const authService = {
-  login: async (email, password) => {
-    const response = await apiClient.post('/auth/login', { email, password })
+  login: async (email, password, rememberMe = false) => {
+    const response = await apiClient.post('/auth/login', { email, password, rememberMe })
     return response.data
   },
 

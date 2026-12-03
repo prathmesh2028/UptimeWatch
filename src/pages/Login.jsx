@@ -51,7 +51,7 @@ const Login = () => {
     setIsLoading(true)
 
     try {
-      await login(formData.email, formData.password)
+      await login(formData.email, formData.password, formData.rememberMe)
       success('Logged in successfully!', 3000)
       navigate('/dashboard', { replace: true })
     } catch (err) {
