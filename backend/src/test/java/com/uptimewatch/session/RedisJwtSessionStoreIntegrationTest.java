@@ -29,8 +29,6 @@ class RedisJwtSessionStoreIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        String redisUrl = "redis://" + redisContainer.getHost() + ":" + redisContainer.getMappedPort(6379);
-
         org.springframework.data.redis.connection.RedisStandaloneConfiguration config =
                 new org.springframework.data.redis.connection.RedisStandaloneConfiguration(
                         redisContainer.getHost(),
