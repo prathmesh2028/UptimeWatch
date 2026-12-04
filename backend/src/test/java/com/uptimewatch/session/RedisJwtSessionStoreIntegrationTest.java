@@ -1,5 +1,7 @@
 package com.uptimewatch.session;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -46,7 +48,10 @@ class RedisJwtSessionStoreIntegrationTest {
         redisTemplate.setValueSerializer(new org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer());
         redisTemplate.afterPropertiesSet();
 
-        sessionStore = new RedisJwtSessionStore(redisTemplate);
+        ObjectMapper objectMapper = new ObjectMapper();
+        objectMapper.registerModule(new JavaTimeModule());
+
+        sessionStore = new RedisJwtSessionStore(redisTemplate, objectMapper);
     }
 
     @AfterEach
