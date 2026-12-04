@@ -130,6 +130,7 @@ public class AuthController {
                 .sameSite(cookieSameSite)
                 .path("/")
                 .maxAge(Duration.ofMillis(jwtExpirationMs))
+                .domain(null) // Let browser set the domain automatically
                 .build();
 
         response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
