@@ -1,9 +1,9 @@
 package com.uptimewatch.config;
 
-import com.uptimewatch.repository.TokenDenylist;
 import com.uptimewatch.security.CookieBearerTokenResolver;
-import com.uptimewatch.security.JwtDenylistFilter;
 import com.uptimewatch.security.JwtService;
+import com.uptimewatch.security.JwtSessionValidationFilter;
+import com.uptimewatch.session.JwtSessionStore;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -37,16 +37,16 @@ public class SecurityConfig {
 
     private final JwtService jwtService;
     private final CookieBearerTokenResolver cookieBearerTokenResolver;
-    private final TokenDenylist tokenDenylist;
+    private final JwtSessionStore sessionStore;
     private final String[] allowedOrigins;
 
     public SecurityConfig(JwtService jwtService, CookieBearerTokenResolver cookieBearerTokenResolver,
-                          TokenDenylist tokenDenylist,
+                          JwtSessionStore sessionStore,
                           @Value("${app.cors.allowed-origins:http://localhost:3000,http://localhost:3001}")
                           String allowedOrigins) {
         this.jwtService = jwtService;
         this.cookieBearerTokenResolver = cookieBearerTokenResolver;
-        this.tokenDenylist = tokenDenylist;
+        this.sessionStore = sessionStore;
         this.allowedOrigins = Arrays.stream(allowedOrigins.split(","))
                 .map(String::trim)
                 .filter(s -> !s.isEmpty())
@@ -98,8 +98,8 @@ public class SecurityConfig {
                 )
             )
             // Must run AFTER BearerTokenAuthenticationFilter so the
-            // SecurityContext is populated and revoked tokens can be rejected.
-            .addFilterAfter(new JwtDenylistFilter(jwtService, tokenDenylist, cookieBearerTokenResolver),
+            // SecurityContext is populated and session validation can be performed.
+            .addFilterAfter(new JwtSessionValidationFilter(jwtService, sessionStore, cookieBearerTokenResolver),
                 BearerTokenAuthenticationFilter.class);
 
         return http.build();

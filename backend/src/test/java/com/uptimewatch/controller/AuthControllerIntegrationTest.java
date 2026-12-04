@@ -20,7 +20,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @TestPropertySource(properties = {
     "jwt.secret=dGVzdFNlY3JldEtleUZvclRlc3RpbmdQdXJwb3Nlc0FuZFN1Y2g=",
-    "jwt.expiration=1800000"
+    "jwt.expiration=1800000",
+    "spring.redis.url=redis://localhost:6379"
 })
 class AuthControllerIntegrationTest {
 

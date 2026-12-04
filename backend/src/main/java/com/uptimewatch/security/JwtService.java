@@ -1,6 +1,10 @@
 package com.uptimewatch.security;
 
 import com.uptimewatch.entity.User;
+import com.uptimewatch.session.JwtSession;
+import com.uptimewatch.session.JwtSessionStore;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -19,11 +23,23 @@ import io.jsonwebtoken.security.Keys;
 @Service
 public class JwtService {
 
+    private static final Logger logger = LoggerFactory.getLogger(JwtService.class);
+
     @Value("${jwt.secret}")
     private String jwtSecret;
 
     @Value("${jwt.expiration:1800000}")
     private long jwtExpirationMs;
+
+    private final JwtSessionStore sessionStore;
+
+    public JwtService(JwtSessionStore sessionStore,
+                      @Value("${jwt.secret}") String jwtSecret,
+                      @Value("${jwt.expiration:1800000}") long jwtExpirationMs) {
+        this.sessionStore = sessionStore;
+        this.jwtSecret = jwtSecret;
+        this.jwtExpirationMs = jwtExpirationMs;
+    }
 
     private SecretKey getSigningKey() {
         byte[] keyBytes = Base64.getDecoder().decode(jwtSecret);
@@ -37,9 +53,10 @@ public class JwtService {
     public String generateToken(User user) {
         Instant now = Instant.now();
         Instant expiration = now.plus(jwtExpirationMs, ChronoUnit.MILLIS);
+        String jti = UUID.randomUUID().toString();
 
-        return Jwts.builder()
-                .id(UUID.randomUUID().toString())
+        String token = Jwts.builder()
+                .id(jti)
                 .subject(user.getEmail())
                 .claim("userId", user.getId().toString())
                 .issuer("uptimewatch-api")
@@ -47,6 +64,25 @@ public class JwtService {
                 .expiration(Date.from(expiration))
                 .signWith(getSigningKey())
                 .compact();
+
+        JwtSession session = JwtSession.create(
+                jti,
+                user.getId(),
+                user.getEmail(),
+                user.getFullName(),
+                now,
+                expiration
+        );
+
+        try {
+            sessionStore.createSession(session);
+            logger.debug("Created Redis session for user: email={}, jti={}", user.getEmail(), jti);
+        } catch (Exception e) {
+            logger.error("Failed to create Redis session for user: email={}", user.getEmail(), e);
+            throw new RuntimeException("Failed to create session. Authentication service unavailable.", e);
+        }
+
+        return token;
     }
 
     public boolean validateToken(String token) {

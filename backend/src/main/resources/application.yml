@@ -10,6 +10,11 @@ spring:
   # NO DATABASE CONFIGURATION IN THIS PHASE
   # Supabase integration will be added in a future phase
 
+  # Redis configuration for JWT session management
+  # Local development uses localhost:6379 by default
+  redis:
+    url: ${REDIS_URL:redis://localhost:6379}
+
 # JWT Configuration
 jwt:
   secret: ${UPTIMEWATCH_JWT_SECRET}

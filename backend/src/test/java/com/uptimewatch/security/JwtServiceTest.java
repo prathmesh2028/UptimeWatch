@@ -1,26 +1,38 @@
 package com.uptimewatch.security;
 
 import com.uptimewatch.entity.User;
+import com.uptimewatch.session.JwtSessionStore;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.test.util.ReflectionTestUtils;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doNothing;
 
+@ExtendWith(MockitoExtension.class)
 class JwtServiceTest {
 
     private JwtService jwtService;
     private User testUser;
 
+    @Mock
+    private JwtSessionStore sessionStore;
+
     @BeforeEach
     void setUp() {
-        jwtService = new JwtService();
-        ReflectionTestUtils.setField(jwtService, "jwtSecret", "dGVzdFNlY3JldEtleUZvclRlc3RpbmdQdXJwb3Nlc0FuZFN1Y2g=");
-        ReflectionTestUtils.setField(jwtService, "jwtExpirationMs", 1800000L);
+        String jwtSecret = "dGVzdFNlY3JldEtleUZvclRlc3RpbmdQdXJwb3Nlc0FuZFN1Y2g=";
+        long jwtExpirationMs = 1800000L;
+
+        jwtService = new JwtService(sessionStore, jwtSecret, jwtExpirationMs);
 
         testUser = User.create("Test User", "test@example.com", "$2a$10$encodedPasswordHash");
+
+        org.mockito.Mockito.lenient().doNothing().when(sessionStore).createSession(any());
     }
 
     @Test
@@ -65,8 +77,9 @@ class JwtServiceTest {
 
     @Test
     void testTokenExpiration() {
-        ReflectionTestUtils.setField(jwtService, "jwtExpirationMs", 100L);
-        String token = jwtService.generateToken(testUser);
+        JwtService shortLivedService = new JwtService(sessionStore,
+                "dGVzdFNlY3JldEtleUZvclRlc3RpbmdQdXJwb3Nlc0FuZFN1Y2g=", 100L);
+        String token = shortLivedService.generateToken(testUser);
 
         try {
             Thread.sleep(150);
@@ -74,6 +87,6 @@ class JwtServiceTest {
             Thread.currentThread().interrupt();
         }
 
-        assertTrue(jwtService.isTokenExpired(token));
+        assertTrue(shortLivedService.isTokenExpired(token));
     }
 }

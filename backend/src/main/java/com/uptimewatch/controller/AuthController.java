@@ -99,8 +99,7 @@ public class AuthController {
 
         if (jwt != null) {
             String jwtId = jwt.getId();
-            Instant expiration = jwt.getExpiresAt() != null ? jwt.getExpiresAt() : Instant.now();
-            authService.revokeToken(jwtId, expiration);
+            authService.revokeToken(jwtId);
         }
 
         clearAuthCookie(response);

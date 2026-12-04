@@ -1,0 +1,36 @@
+server:
+  port: ${PORT:8080}
+  tomcat:
+    max-http-header-size: 262144
+
+spring:
+  application:
+    name: uptimewatch-backend
+
+  # Redis configuration for JWT session management
+  # REDIS_URL must be provided as an environment variable in production
+  redis:
+    url: ${REDIS_URL}
+
+jwt:
+  secret: ${UPTIMEWATCH_JWT_SECRET}
+  expiration: 1800000 # 30 minutes in milliseconds
+
+app:
+  cors:
+    # Comma-separated list of allowed frontend origins (exact match, credentials enabled)
+    # Must be configured for production domains
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS}
+  auth:
+    cookie:
+      # Production must use Secure=true for HTTPS
+      secure: ${APP_COOKIE_SECURE:true}
+      # Use Lax for same-site, None for cross-site (requires Secure=true)
+      same-site: ${APP_COOKIE_SAME_SITE:Lax}
+
+logging:
+  level:
+    com.uptimewatch: INFO
+    org.springframework.security: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

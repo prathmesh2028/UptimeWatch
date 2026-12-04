@@ -5,9 +5,9 @@ import com.uptimewatch.dto.RegisterRequest;
 import com.uptimewatch.dto.UserResponse;
 import com.uptimewatch.entity.User;
 import com.uptimewatch.exception.DuplicateEmailException;
-import com.uptimewatch.repository.TokenDenylist;
 import com.uptimewatch.repository.UserStore;
 import com.uptimewatch.security.JwtService;
+import com.uptimewatch.session.JwtSessionStore;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -23,15 +23,15 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
-    private final TokenDenylist tokenDenylist;
+    private final JwtSessionStore sessionStore;
 
     public AuthService(UserStore userStore, PasswordEncoder passwordEncoder, JwtService jwtService,
-                      AuthenticationManager authenticationManager, TokenDenylist tokenDenylist) {
+                      AuthenticationManager authenticationManager, JwtSessionStore sessionStore) {
         this.userStore = userStore;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.authenticationManager = authenticationManager;
-        this.tokenDenylist = tokenDenylist;
+        this.sessionStore = sessionStore;
     }
 
     public UserResponse register(RegisterRequest request) {
@@ -67,8 +67,8 @@ public class AuthService {
         return toUserResponse(user);
     }
 
-    public void revokeToken(String jwtId, java.time.Instant expiration) {
-        tokenDenylist.revoke(jwtId, expiration);
+    public void revokeToken(String jwtId) {
+        sessionStore.deleteSession(jwtId);
     }
 
     private UserResponse toUserResponse(User user) {
