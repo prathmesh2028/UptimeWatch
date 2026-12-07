@@ -11,7 +11,7 @@ import Spinner from '../components/ui/Spinner'
 import { validateEmail, validatePassword, calculatePasswordStrength, validateFullName } from '../utils/validation'
 
 const Register = () => {
-  const { register, isAuthenticated, isLoading: authLoading } = useAuth()
+  const { register, isAuthenticated, isLoading: authLoading, isWakingUp } = useAuth()
   const { success, error: showError } = useToast()
   const navigate = useNavigate()
 
@@ -86,7 +86,12 @@ const Register = () => {
       if (err.response?.status === 409) {
         showError('An account with this email already exists')
       } else {
-        showError('An error occurred. Please try again.')
+        // Handle wake-up service errors
+        if (err.message && err.message.includes('wake-up')) {
+          showError(err.message)
+        } else {
+          showError('An error occurred. Please try again.')
+        }
       }
     } finally {
       setIsLoading(false)
@@ -224,10 +229,10 @@ const Register = () => {
                 type="submit"
                 variant="primary"
                 size="lg"
-                isLoading={isLoading}
+                isLoading={isLoading || isWakingUp}
                 className="w-full"
               >
-                Create account
+                {isWakingUp ? 'Waking up server...' : 'Create account'}
               </Button>
 
               <div className="text-center">

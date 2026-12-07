@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react'
 import authService from '../services/authService'
+import wakeUpService from '../services/wakeUpService'
 
 const AuthContext = createContext(null)
 
@@ -7,6 +8,7 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
+  const [isWakingUp, setIsWakingUp] = useState(false)
   const [authError, setAuthError] = useState(null)
   const initRef = useRef(null)
 
@@ -19,6 +21,15 @@ export const AuthProvider = ({ children }) => {
     setIsLoading(true)
     setAuthError(null)
     try {
+      // Wake up the backend before checking auth
+      // This is especially important for deployments where the backend may be sleeping
+      try {
+        await wakeUpService.wakeUp()
+      } catch (wakeUpError) {
+        // If wake-up fails, we still try the auth check - it might work
+        console.warn('Backend wake-up failed, proceeding with auth check:', wakeUpError.message)
+      }
+
       // Cookie-based auth: the HttpOnly JWT cookie is sent automatically
       // (withCredentials: true). Spring Security validates it and /auth/me
       // returns { authenticated: true, user: {...} }.
@@ -58,21 +69,37 @@ export const AuthProvider = ({ children }) => {
   }, [checkAuth])
 
   const login = async (email, password, rememberMe = false) => {
-    const data = await authService.login(email, password, rememberMe)
-    // Backend sets the JWT in an HttpOnly cookie; no token storage in JS.
+    setIsWakingUp(true)
     setAuthError(null)
-    setUser(data.user)
-    setIsAuthenticated(true)
-    return data
+    try {
+      // Wake up the backend before attempting login
+      await wakeUpService.wakeUp()
+
+      const data = await authService.login(email, password, rememberMe)
+      // Backend sets the JWT in an HttpOnly cookie; no token storage in JS.
+      setUser(data.user)
+      setIsAuthenticated(true)
+      return data
+    } finally {
+      setIsWakingUp(false)
+    }
   }
 
   const register = async (fullName, email, password) => {
-    const data = await authService.register(fullName, email, password)
-    // Backend automatically authenticates after registration
+    setIsWakingUp(true)
     setAuthError(null)
-    setUser(data.user)
-    setIsAuthenticated(true)
-    return data
+    try {
+      // Wake up the backend before attempting registration
+      await wakeUpService.wakeUp()
+
+      const data = await authService.register(fullName, email, password)
+      // Backend automatically authenticates after registration
+      setUser(data.user)
+      setIsAuthenticated(true)
+      return data
+    } finally {
+      setIsWakingUp(false)
+    }
   }
 
   const logout = async () => {
@@ -85,6 +112,7 @@ export const AuthProvider = ({ children }) => {
     user,
     isAuthenticated,
     isLoading,
+    isWakingUp,
     authError,
     login,
     register,

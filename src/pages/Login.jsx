@@ -11,7 +11,7 @@ import Spinner from '../components/ui/Spinner'
 import { Activity, BarChart3, Clock, Shield } from 'lucide-react'
 
 const Login = () => {
-  const { login, isAuthenticated, isLoading: authLoading } = useAuth()
+  const { login, isAuthenticated, isLoading: authLoading, isWakingUp } = useAuth()
   const { error: showError, success } = useToast()
   const navigate = useNavigate()
 
@@ -60,7 +60,12 @@ const Login = () => {
       } else if (err.response?.status === 429) {
         showError('Too many login attempts. Please try again later.')
       } else {
-        showError('An error occurred. Please try again.')
+        // Handle wake-up service errors
+        if (err.message && err.message.includes('wake-up')) {
+          showError(err.message)
+        } else {
+          showError('An error occurred. Please try again.')
+        }
       }
     } finally {
       setIsLoading(false)
@@ -163,10 +168,10 @@ const Login = () => {
                 type="submit"
                 variant="primary"
                 size="lg"
-                isLoading={isLoading}
+                isLoading={isLoading || isWakingUp}
                 className="w-full"
               >
-                Sign in
+                {isWakingUp ? 'Waking up server...' : 'Sign in'}
               </Button>
 
               <div className="text-center">
