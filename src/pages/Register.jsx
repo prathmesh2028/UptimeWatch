@@ -232,7 +232,7 @@ const Register = () => {
                 isLoading={isLoading || isWakingUp}
                 className="w-full"
               >
-                {isWakingUp ? 'Waking up server...' : 'Create account'}
+                {isLoading || isWakingUp ? 'Registering user...' : 'Create account'}
               </Button>
 
               <div className="text-center">

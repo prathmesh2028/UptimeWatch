@@ -171,7 +171,7 @@ const Login = () => {
                 isLoading={isLoading || isWakingUp}
                 className="w-full"
               >
-                {isWakingUp ? 'Waking up server...' : 'Sign in'}
+                {isLoading || isWakingUp ? 'Signing in...' : 'Sign in'}
               </Button>
 
               <div className="text-center">
