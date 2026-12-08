@@ -39,6 +39,7 @@ const Dashboard = () => {
     addMonitorActivity,
     deleteMonitorActivity,
     updateMonitorActivity,
+    refreshAfterMonitoring,
   } = useRecentActivity()
 
   // Dashboard summary
@@ -136,6 +137,24 @@ const Dashboard = () => {
     setIsDetailsDialogOpen(true)
   }
 
+  const handlePauseMonitor = async (monitor) => {
+    try {
+      await monitors.pauseMonitor(monitor.id)
+      success('Monitor paused successfully!')
+    } catch (err) {
+      showError(err.message || 'Failed to pause monitor')
+    }
+  }
+
+  const handleResumeMonitor = async (monitor) => {
+    try {
+      await monitors.resumeMonitor(monitor.id)
+      success('Monitor resumed successfully!')
+    } catch (err) {
+      showError(err.message || 'Failed to resume monitor')
+    }
+  }
+
   const getExistingUrls = () => {
     return monitors.map(m => m.url)
   }
@@ -171,7 +190,7 @@ const Dashboard = () => {
           </p>
         </div>
 
-        <DashboardStats totalMonitors={summary.totalMonitors} />
+        <DashboardStats summary={summary} />
 
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
           <div className="xl:col-span-2">
@@ -184,6 +203,8 @@ const Dashboard = () => {
                 onEditMonitor={handleEditMonitor}
                 onDeleteMonitor={handleDeleteMonitor}
                 onViewMonitor={handleViewMonitor}
+                onPauseMonitor={handlePauseMonitor}
+                onResumeMonitor={handleResumeMonitor}
               />
             )}
           </div>

@@ -55,6 +55,30 @@ public class ActivityService {
         activityEventRepository.save(event);
     }
 
+    @Transactional
+    public void recordMonitorDown(UUID userId, UUID monitorId, String monitorName) {
+        ActivityEvent event = ActivityEvent.create(
+                userId,
+                monitorId,
+                "MONITOR_DOWN",
+                monitorName,
+                monitorName + " is down"
+        );
+        activityEventRepository.save(event);
+    }
+
+    @Transactional
+    public void recordMonitorRecovered(UUID userId, UUID monitorId, String monitorName) {
+        ActivityEvent event = ActivityEvent.create(
+                userId,
+                monitorId,
+                "MONITOR_RECOVERED",
+                monitorName,
+                monitorName + " has recovered"
+        );
+        activityEventRepository.save(event);
+    }
+
     public List<ActivityEventResponse> getRecentActivity(UUID userId, int limit) {
         int actualLimit = Math.min(limit, 100);
         return activityEventRepository.findRecentByUserId(userId, actualLimit)

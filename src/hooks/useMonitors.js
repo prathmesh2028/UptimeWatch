@@ -120,6 +120,58 @@ export const useMonitors = () => {
   }, [user?.id])
 
   /**
+   * Pause a monitor
+   */
+  const pauseMonitor = useCallback(async (monitorId) => {
+    if (!user?.id) {
+      throw new Error('User not authenticated')
+    }
+
+    setError(null)
+
+    try {
+      const updatedMonitor = await monitorService.pauseMonitor(monitorId)
+      setMonitors(prev =>
+        prev.map(m => (m.id === monitorId ? updatedMonitor : m))
+      )
+      return updatedMonitor
+    } catch (err) {
+      let errorMessage = err.message || 'Failed to pause monitor'
+      if (err.response?.data?.message) {
+        errorMessage = err.response.data.message
+      }
+      setError(errorMessage)
+      throw new Error(errorMessage)
+    }
+  }, [user?.id])
+
+  /**
+   * Resume a monitor
+   */
+  const resumeMonitor = useCallback(async (monitorId) => {
+    if (!user?.id) {
+      throw new Error('User not authenticated')
+    }
+
+    setError(null)
+
+    try {
+      const updatedMonitor = await monitorService.resumeMonitor(monitorId)
+      setMonitors(prev =>
+        prev.map(m => (m.id === monitorId ? updatedMonitor : m))
+      )
+      return updatedMonitor
+    } catch (err) {
+      let errorMessage = err.message || 'Failed to resume monitor'
+      if (err.response?.data?.message) {
+        errorMessage = err.response.data.message
+      }
+      setError(errorMessage)
+      throw new Error(errorMessage)
+    }
+  }, [user?.id])
+
+  /**
    * Get a specific monitor by ID
    */
   const getMonitor = useCallback((monitorId) => {
@@ -146,6 +198,8 @@ export const useMonitors = () => {
     addMonitor,
     updateMonitor,
     deleteMonitor,
+    pauseMonitor,
+    resumeMonitor,
     getMonitor,
     checkDuplicateUrl,
     totalCount: monitors.length,

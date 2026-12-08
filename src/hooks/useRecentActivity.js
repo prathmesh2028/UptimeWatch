@@ -84,6 +84,13 @@ export const useRecentActivity = () => {
     await refreshActivities()
   }, [refreshActivities])
 
+  /**
+   * Refresh activities after monitoring state changes
+   */
+  const refreshAfterMonitoring = useCallback(async () => {
+    await refreshActivities()
+  }, [refreshActivities])
+
   return {
     activities,
     isLoading,
@@ -92,6 +99,7 @@ export const useRecentActivity = () => {
     addMonitorActivity,
     deleteMonitorActivity,
     updateMonitorActivity,
+    refreshAfterMonitoring,
     totalCount: activities.length,
   }
 }

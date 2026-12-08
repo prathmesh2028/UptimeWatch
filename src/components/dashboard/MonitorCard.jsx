@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
-import { MoreVertical, ExternalLink, Clock } from 'lucide-react'
+import { MoreVertical, ExternalLink, Clock, Pause, Play } from 'lucide-react'
 import Button from '../ui/Button'
-import { formatDate } from '../../utils/dateUtils'
+import { formatDate, getRelativeTime } from '../../utils/dateUtils'
 
-const MonitorCard = ({ monitor, onEdit, onDelete, onView }) => {
+const MonitorCard = ({ monitor, onEdit, onDelete, onView, onPause, onResume }) => {
   const [showMenu, setShowMenu] = useState(false)
 
   const getStatusBadge = (status) => {
@@ -12,6 +12,7 @@ const MonitorCard = ({ monitor, onEdit, onDelete, onView }) => {
       UP: 'bg-green-100 text-green-700',
       DOWN: 'bg-red-100 text-red-700',
       PENDING: 'bg-yellow-100 text-yellow-700',
+      PAUSED: 'bg-gray-100 text-gray-600',
     }
 
     const labels = {
@@ -19,11 +20,12 @@ const MonitorCard = ({ monitor, onEdit, onDelete, onView }) => {
       UP: 'Online',
       DOWN: 'Offline',
       PENDING: 'Pending',
+      PAUSED: 'Paused',
     }
 
     return (
       <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${styles[status] || styles.NOT_CHECKED}`}>
-        {status === 'PENDING' && <Clock className="h-3 w-3" />}
+        {(status === 'PENDING' || status === 'PAUSED') && <Clock className="h-3 w-3" />}
         {labels[status] || 'Unknown'}
       </span>
     )
@@ -41,6 +43,21 @@ const MonitorCard = ({ monitor, onEdit, onDelete, onView }) => {
 
   const handleView = () => {
     onView(monitor)
+  }
+
+  const handlePause = () => {
+    setShowMenu(false)
+    onPause(monitor)
+  }
+
+  const handleResume = () => {
+    setShowMenu(false)
+    onResume(monitor)
+  }
+
+  const formatResponseTime = (ms) => {
+    if (ms === null || ms === undefined) return '—'
+    return `${ms}ms`
   }
 
   return (
@@ -64,9 +81,10 @@ const MonitorCard = ({ monitor, onEdit, onDelete, onView }) => {
               <ExternalLink className="h-3 w-3 flex-shrink-0" />
               <span className="truncate">{monitor.url}</span>
             </a>
-            <p className="mt-2 text-xs text-gray-400">
-              Added {formatDate(monitor.createdAt)}
-            </p>
+            <div className="mt-2 flex items-center gap-4 text-xs text-gray-400">
+              <span>Last check: {monitor.lastCheckedAt ? getRelativeTime(monitor.lastCheckedAt) : 'Never'}</span>
+              <span>Response: {formatResponseTime(monitor.lastResponseTimeMs)}</span>
+            </div>
           </div>
 
           {/* Action Menu */}
@@ -101,6 +119,25 @@ const MonitorCard = ({ monitor, onEdit, onDelete, onView }) => {
                   >
                     Edit
                   </button>
+                  {monitor.enabled ? (
+                    <button
+                      type="button"
+                      onClick={handlePause}
+                      className="w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-2"
+                    >
+                      <Pause className="h-3 w-3" />
+                      Pause
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleResume}
+                      className="w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-2"
+                    >
+                      <Play className="h-3 w-3" />
+                      Resume
+                    </button>
+                  )}
                   <hr className="my-1 border-gray-100" />
                   <button
                     type="button"

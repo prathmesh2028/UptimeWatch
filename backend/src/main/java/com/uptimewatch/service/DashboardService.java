@@ -1,6 +1,7 @@
 package com.uptimewatch.service;
 
 import com.uptimewatch.dto.DashboardSummaryResponse;
+import com.uptimewatch.monitoring.MonitorStatus;
 import com.uptimewatch.repository.MonitorRepository;
 import org.springframework.stereotype.Service;
 
@@ -16,13 +17,23 @@ public class DashboardService {
     }
 
     public DashboardSummaryResponse getDashboardSummary(UUID userId) {
-        long totalMonitors = monitorRepository.findByUserIdOrderByCreatedAtDesc(userId).size();
+        long totalMonitors = monitorRepository.countByUserId(userId);
+        long upMonitors = monitorRepository.countByUserIdAndStatus(userId, MonitorStatus.UP.name());
+        long downMonitors = monitorRepository.countByUserIdAndStatus(userId, MonitorStatus.DOWN.name());
+        long pendingMonitors = monitorRepository.countByUserIdAndStatus(userId, MonitorStatus.PENDING.name());
+        long pausedMonitors = monitorRepository.countByUserIdAndStatus(userId, MonitorStatus.PAUSED.name());
 
         return new DashboardSummaryResponse(
                 (int) totalMonitors,
+                (int) upMonitors,
+                (int) downMonitors,
+                (int) pendingMonitors,
+                (int) pausedMonitors,
                 null,
                 null,
-                null
+                0,
+                "30d",
+                "24h"
         );
     }
 }

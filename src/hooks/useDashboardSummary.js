@@ -9,9 +9,15 @@ export const useDashboardSummary = () => {
   const { user } = useAuth()
   const [summary, setSummary] = useState({
     totalMonitors: 0,
+    upMonitors: 0,
+    downMonitors: 0,
+    pendingMonitors: 0,
+    pausedMonitors: 0,
     overallUptimePercentage: null,
     averageResponseTimeMs: null,
-    activeIncidents: null,
+    activeIncidents: 0,
+    uptimePeriod: '30d',
+    responseTimePeriod: '24h',
   })
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -20,9 +26,15 @@ export const useDashboardSummary = () => {
     if (!user?.id) {
       setSummary({
         totalMonitors: 0,
+        upMonitors: 0,
+        downMonitors: 0,
+        pendingMonitors: 0,
+        pausedMonitors: 0,
         overallUptimePercentage: null,
         averageResponseTimeMs: null,
-        activeIncidents: null,
+        activeIncidents: 0,
+        uptimePeriod: '30d',
+        responseTimePeriod: '24h',
       })
       setIsLoading(false)
       setError(null)
@@ -34,7 +46,7 @@ export const useDashboardSummary = () => {
 
     const fetchSummary = async () => {
       try {
-        const data = await dashboardService.getDashboardSummary()
+        const data = await dashboardService.getSummary()
         setSummary(data)
       } catch (err) {
         console.error('Error loading dashboard summary:', err)

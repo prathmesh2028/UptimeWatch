@@ -2,34 +2,44 @@ import React from 'react'
 import StatCard from './StatCard'
 import { Monitor, Percent, Timer, AlertTriangle } from 'lucide-react'
 
-const DashboardStats = ({ totalMonitors = 0 }) => {
+const DashboardStats = ({ summary }) => {
+  const formatUptime = (value) => {
+    if (value === null || value === undefined) return '—'
+    return `${value.toFixed(1)}%`
+  }
+
+  const formatResponseTime = (value) => {
+    if (value === null || value === undefined) return '—'
+    return `${Math.round(value)}ms`
+  }
+
   const stats = [
     {
       key: 'totalMonitors',
       title: 'Total Monitors',
-      value: totalMonitors.toString(),
+      value: summary.totalMonitors.toString(),
       icon: Monitor,
     },
     {
       key: 'overallUptime',
       title: 'Overall Uptime',
-      value: '—',
+      value: formatUptime(summary.overallUptimePercentage),
       icon: Percent,
-      hint: 'Awaiting monitoring data',
+      hint: summary.overallUptimePercentage !== null ? `Last ${summary.uptimePeriod}` : 'Awaiting monitoring data',
     },
     {
       key: 'avgResponseTime',
       title: 'Average Response Time',
-      value: '—',
+      value: formatResponseTime(summary.averageResponseTimeMs),
       icon: Timer,
-      hint: 'Available after monitoring starts',
+      hint: summary.averageResponseTimeMs !== null ? `Last ${summary.responseTimePeriod}` : 'Available after monitoring starts',
     },
     {
       key: 'activeIncidents',
       title: 'Active Incidents',
-      value: '—',
+      value: summary.activeIncidents.toString(),
       icon: AlertTriangle,
-      hint: 'Incident tracking not enabled',
+      hint: summary.activeIncidents > 0 ? 'Open incidents' : 'No active incidents',
     },
   ]
 

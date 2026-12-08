@@ -4,7 +4,7 @@ foreach ($line in $envContent) {
     if ($line -match '^([^#][^=]+)=(.*)$') {
         $name = $matches[1].Trim()
         $value = $matches[2].Trim()
-        [Environment]::SetEnvironmentVariable($name, $value, "Process")
+        Set-Item -Path "env:$name" -Value $value
         Write-Host "Loaded: $name" -ForegroundColor Green
     }
 }

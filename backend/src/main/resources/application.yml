@@ -48,6 +48,30 @@ jwt:
   secret: ${UPTIMEWATCH_JWT_SECRET}
   expiration: 1800000 # 30 minutes in milliseconds
 
+# Monitoring Configuration
+monitoring:
+  worker:
+    enabled: ${MONITORING_WORKER_ENABLED:false}
+    concurrency: ${MONITORING_WORKER_CONCURRENCY:10}
+  check:
+    interval:
+      default: ${MONITORING_CHECK_INTERVAL_DEFAULT:300}
+      min: ${MONITORING_MIN_CHECK_INTERVAL:60}
+    timeout:
+      seconds: ${MONITORING_TIMEOUT_SECONDS:10}
+      max:
+        seconds: ${MONITORING_MAX_TIMEOUT_SECONDS:30}
+    max:
+      redirects: ${MONITORING_MAX_REDIRECTS:5}
+    retention:
+      days: ${MONITORING_CHECK_RETENTION_DAYS:30}
+  batch:
+    size: ${MONITORING_BATCH_SIZE:25}
+  poll:
+    interval:
+      ms: ${MONITORING_POLL_INTERVAL_MS:5000}
+
+
 # Application configuration
 app:
   cors:

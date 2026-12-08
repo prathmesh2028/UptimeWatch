@@ -1,5 +1,6 @@
 package com.uptimewatch.entity;
 
+import com.uptimewatch.monitoring.MonitorStatus;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -26,7 +27,49 @@ public class Monitor {
     private String normalizedUrl;
 
     @Column(name = "status", nullable = false)
-    private String status = "NOT_CHECKED";
+    private String status = "PENDING";
+
+    @Column(name = "enabled", nullable = false)
+    private Boolean enabled = true;
+
+    @Column(name = "check_interval_seconds", nullable = false)
+    private Integer checkIntervalSeconds = 300;
+
+    @Column(name = "timeout_seconds", nullable = false)
+    private Integer timeoutSeconds = 10;
+
+    @Column(name = "expected_status_min", nullable = false)
+    private Integer expectedStatusMin = 200;
+
+    @Column(name = "expected_status_max", nullable = false)
+    private Integer expectedStatusMax = 399;
+
+    @Column(name = "last_checked_at")
+    private LocalDateTime lastCheckedAt;
+
+    @Column(name = "next_check_at")
+    private LocalDateTime nextCheckAt;
+
+    @Column(name = "last_success_at")
+    private LocalDateTime lastSuccessAt;
+
+    @Column(name = "last_response_time_ms")
+    private Long lastResponseTimeMs;
+
+    @Column(name = "consecutive_failures", nullable = false)
+    private Integer consecutiveFailures = 0;
+
+    @Column(name = "consecutive_successes", nullable = false)
+    private Integer consecutiveSuccesses = 0;
+
+    @Column(name = "first_failure_at")
+    private LocalDateTime firstFailureAt;
+
+    @Column(name = "check_lease_token")
+    private UUID checkLeaseToken;
+
+    @Column(name = "check_lease_until")
+    private LocalDateTime checkLeaseUntil;
 
     @Column(name = "created_at", updatable = false, nullable = false)
     private LocalDateTime createdAt;
@@ -38,6 +81,11 @@ public class Monitor {
     }
 
     public Monitor(UUID id, UUID userId, String name, String url, String normalizedUrl, String status,
+                   Boolean enabled, Integer checkIntervalSeconds, Integer timeoutSeconds,
+                   Integer expectedStatusMin, Integer expectedStatusMax,
+                   LocalDateTime lastCheckedAt, LocalDateTime nextCheckAt, LocalDateTime lastSuccessAt,
+                   Long lastResponseTimeMs, Integer consecutiveFailures, Integer consecutiveSuccesses,
+                   LocalDateTime firstFailureAt, UUID checkLeaseToken, LocalDateTime checkLeaseUntil,
                    LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
         this.userId = userId;
@@ -45,6 +93,20 @@ public class Monitor {
         this.url = url;
         this.normalizedUrl = normalizedUrl;
         this.status = status;
+        this.enabled = enabled;
+        this.checkIntervalSeconds = checkIntervalSeconds;
+        this.timeoutSeconds = timeoutSeconds;
+        this.expectedStatusMin = expectedStatusMin;
+        this.expectedStatusMax = expectedStatusMax;
+        this.lastCheckedAt = lastCheckedAt;
+        this.nextCheckAt = nextCheckAt;
+        this.lastSuccessAt = lastSuccessAt;
+        this.lastResponseTimeMs = lastResponseTimeMs;
+        this.consecutiveFailures = consecutiveFailures;
+        this.consecutiveSuccesses = consecutiveSuccesses;
+        this.firstFailureAt = firstFailureAt;
+        this.checkLeaseToken = checkLeaseToken;
+        this.checkLeaseUntil = checkLeaseUntil;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
@@ -57,7 +119,21 @@ public class Monitor {
             name,
             url,
             normalizeUrl(url),
-            "NOT_CHECKED",
+            "PENDING",
+            true,
+            300,
+            10,
+            200,
+            399,
+            null,
+            now,
+            null,
+            null,
+            0,
+            0,
+            null,
+            null,
+            null,
             now,
             now
         );
@@ -144,5 +220,125 @@ public class Monitor {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public Boolean getEnabled() {
+        return enabled;
+    }
+
+    public void setEnabled(Boolean enabled) {
+        this.enabled = enabled;
+    }
+
+    public Integer getCheckIntervalSeconds() {
+        return checkIntervalSeconds;
+    }
+
+    public void setCheckIntervalSeconds(Integer checkIntervalSeconds) {
+        this.checkIntervalSeconds = checkIntervalSeconds;
+    }
+
+    public Integer getTimeoutSeconds() {
+        return timeoutSeconds;
+    }
+
+    public void setTimeoutSeconds(Integer timeoutSeconds) {
+        this.timeoutSeconds = timeoutSeconds;
+    }
+
+    public Integer getExpectedStatusMin() {
+        return expectedStatusMin;
+    }
+
+    public void setExpectedStatusMin(Integer expectedStatusMin) {
+        this.expectedStatusMin = expectedStatusMin;
+    }
+
+    public Integer getExpectedStatusMax() {
+        return expectedStatusMax;
+    }
+
+    public void setExpectedStatusMax(Integer expectedStatusMax) {
+        this.expectedStatusMax = expectedStatusMax;
+    }
+
+    public LocalDateTime getLastCheckedAt() {
+        return lastCheckedAt;
+    }
+
+    public void setLastCheckedAt(LocalDateTime lastCheckedAt) {
+        this.lastCheckedAt = lastCheckedAt;
+    }
+
+    public LocalDateTime getNextCheckAt() {
+        return nextCheckAt;
+    }
+
+    public void setNextCheckAt(LocalDateTime nextCheckAt) {
+        this.nextCheckAt = nextCheckAt;
+    }
+
+    public LocalDateTime getLastSuccessAt() {
+        return lastSuccessAt;
+    }
+
+    public void setLastSuccessAt(LocalDateTime lastSuccessAt) {
+        this.lastSuccessAt = lastSuccessAt;
+    }
+
+    public Long getLastResponseTimeMs() {
+        return lastResponseTimeMs;
+    }
+
+    public void setLastResponseTimeMs(Long lastResponseTimeMs) {
+        this.lastResponseTimeMs = lastResponseTimeMs;
+    }
+
+    public Integer getConsecutiveFailures() {
+        return consecutiveFailures;
+    }
+
+    public void setConsecutiveFailures(Integer consecutiveFailures) {
+        this.consecutiveFailures = consecutiveFailures;
+    }
+
+    public Integer getConsecutiveSuccesses() {
+        return consecutiveSuccesses;
+    }
+
+    public void setConsecutiveSuccesses(Integer consecutiveSuccesses) {
+        this.consecutiveSuccesses = consecutiveSuccesses;
+    }
+
+    public LocalDateTime getFirstFailureAt() {
+        return firstFailureAt;
+    }
+
+    public void setFirstFailureAt(LocalDateTime firstFailureAt) {
+        this.firstFailureAt = firstFailureAt;
+    }
+
+    public UUID getCheckLeaseToken() {
+        return checkLeaseToken;
+    }
+
+    public void setCheckLeaseToken(UUID checkLeaseToken) {
+        this.checkLeaseToken = checkLeaseToken;
+    }
+
+    public LocalDateTime getCheckLeaseUntil() {
+        return checkLeaseUntil;
+    }
+
+    public void setCheckLeaseUntil(LocalDateTime checkLeaseUntil) {
+        this.checkLeaseUntil = checkLeaseUntil;
+    }
+
+    public MonitorStatus getMonitorStatus() {
+        return MonitorStatus.valueOf(status);
+    }
+
+    public void setMonitorStatus(MonitorStatus monitorStatus) {
+        this.status = monitorStatus.name();
     }
 }

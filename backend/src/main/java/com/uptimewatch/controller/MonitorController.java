@@ -10,7 +10,9 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @RestController
@@ -65,6 +67,36 @@ public class MonitorController {
         UUID userId = getUserIdFromJwt(jwt);
         monitorService.deleteMonitor(userId, id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}/pause")
+    public ResponseEntity<MonitorResponse> pauseMonitor(
+            @PathVariable UUID id,
+            @AuthenticationPrincipal Jwt jwt) {
+        UUID userId = getUserIdFromJwt(jwt);
+        MonitorResponse monitor = monitorService.pauseMonitor(userId, id);
+        return ResponseEntity.ok(monitor);
+    }
+
+    @PatchMapping("/{id}/resume")
+    public ResponseEntity<MonitorResponse> resumeMonitor(
+            @PathVariable UUID id,
+            @AuthenticationPrincipal Jwt jwt) {
+        UUID userId = getUserIdFromJwt(jwt);
+        MonitorResponse monitor = monitorService.resumeMonitor(userId, id);
+        return ResponseEntity.ok(monitor);
+    }
+
+    @PostMapping("/{id}/check-now")
+    public ResponseEntity<Map<String, String>> triggerCheckNow(
+            @PathVariable UUID id,
+            @AuthenticationPrincipal Jwt jwt) {
+        UUID userId = getUserIdFromJwt(jwt);
+        monitorService.triggerCheckNow(userId, id);
+
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "Check scheduled");
+        return ResponseEntity.accepted().body(response);
     }
 
     private UUID getUserIdFromJwt(Jwt jwt) {

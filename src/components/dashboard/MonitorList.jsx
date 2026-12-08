@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react'
 import Button from '../ui/Button'
 import MonitorCard from './MonitorCard'
 
-const MonitorList = ({ monitors, onAddMonitor, onEditMonitor, onDeleteMonitor, onViewMonitor }) => {
+const MonitorList = ({ monitors, onAddMonitor, onEditMonitor, onDeleteMonitor, onViewMonitor, onPauseMonitor, onResumeMonitor }) => {
   if (monitors.length === 0) {
     return null
   }
@@ -36,6 +36,8 @@ const MonitorList = ({ monitors, onAddMonitor, onEditMonitor, onDeleteMonitor, o
               onEdit={onEditMonitor}
               onDelete={onDeleteMonitor}
               onView={onViewMonitor}
+              onPause={onPauseMonitor}
+              onResume={onResumeMonitor}
             />
           ))}
         </div>
