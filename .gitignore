@@ -31,3 +31,9 @@ HELP.md
 .env
 .env.local
 .env.*.local
+.env.production
+
+# Backend specific
+backend/.env
+backend/.env.local
+backend/.env.production

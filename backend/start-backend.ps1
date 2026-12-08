@@ -1,4 +1,14 @@
-cd "C:\IT\Projects\UptimeWatch\backend"
-$env:UPTIMEWATCH_JWT_SECRET="dGVzdFNlY3JldEtleUZvclRlc3RpbmdQdXJwb3Nlc0FuZFN1Y2g="
-$env:REDIS_URL="redis://localhost:6379"
+# Load environment variables from .env file
+$envContent = Get-Content .env
+foreach ($line in $envContent) {
+    if ($line -match '^([^#][^=]+)=(.*)$') {
+        $name = $matches[1].Trim()
+        $value = $matches[2].Trim()
+        [Environment]::SetEnvironmentVariable($name, $value, "Process")
+        Write-Host "Loaded: $name" -ForegroundColor Green
+    }
+}
+
+# Start Spring Boot
+Write-Host "`nStarting Spring Boot backend..." -ForegroundColor Cyan
 mvn spring-boot:run

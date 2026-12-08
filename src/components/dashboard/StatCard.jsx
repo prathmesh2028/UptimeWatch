@@ -1,8 +1,8 @@
 import React from 'react'
 
-const StatCard = ({ title, value, icon: Icon, hint }) => {
+const StatCard = ({ title, value, icon: Icon, hint, className = '' }) => {
   return (
-    <div className="bg-white rounded-xl border border-gray-200 shadow-card p-5">
+    <div className={`bg-white rounded-xl border border-gray-200 shadow-card p-5 ${className}`}>
       <div className="flex items-center justify-between">
         <span className="text-sm font-medium text-gray-500">{title}</span>
         {Icon && (

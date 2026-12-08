@@ -1,91 +1,195 @@
 # UptimeWatch
 
-A web application for monitoring website uptime and performance. React.js frontend with a Spring Boot backend providing JWT authentication.
+A modern website monitoring application built with React, Spring Boot, Supabase, and Redis.
 
-## Features
+## 🚀 Features
 
-- **User Authentication** — Register/login with JWT tokens stored in HttpOnly cookies (secure)
-- **Dashboard** — Uptime statistics, stat cards, and recent activity
-- **Protected Routes** — Auth-guarded pages with automatic redirect to login
-- **Responsive UI** — Built with Tailwind CSS and Lucide icons
+- Real-time website monitoring
+- User authentication with JWT
+- Activity tracking and logging
+- Responsive dashboard
+- Secure session management with Redis
+- PostgreSQL database via Supabase
 
-## Tech Stack
+## 🛠️ Tech Stack
 
-### Frontend (`/`)
-- React 18 + Vite + React Router DOM
-- Tailwind CSS, Axios, Lucide React
+### Frontend
+- React 18
+- Vite
+- Tailwind CSS
+- Lucide Icons
 
-### Backend (`/backend`)
-- Java 23 + Spring Boot 3.3.5 + Spring Security
-- JWT (JJWT 0.12.6), BCrypt password hashing, HttpOnly cookie auth
-- Currently uses in-memory user storage (Supabase integration planned)
+### Backend
+- Java 23
+- Spring Boot 3.3
+- Spring Security
+- Spring Data JPA
+- PostgreSQL (Supabase)
+- Redis (Session Management)
 
-## Prerequisites
+### Infrastructure
+- Supabase (Database)
+- Redis (Sessions)
+- Vercel (Frontend hosting)
+- Render (Backend hosting)
 
-- Node.js 18+ and npm
-- Java 23+ and Maven 3.6+
+## 📋 Prerequisites
 
-## Getting Started
+- Node.js 18+
+- Java 23+
+- Maven
+- Docker & Docker Compose
+- Git
 
-### 1. Frontend
+## 🏃 Quick Start
 
+### 1. Clone the Repository
+```bash
+git clone https://github.com/yourusername/uptimewatch.git
+cd uptimewatch
+```
+
+### 2. Set Up Environment Variables
+
+#### Frontend
+```bash
+cp .env.example .env
+# Edit .env with your local API URL
+```
+
+#### Backend
+```bash
+cd backend
+cp .env.example .env
+# Edit .env with your Supabase and Redis credentials
+```
+
+### 3. Start Redis (Docker)
+```bash
+docker-compose up -d
+```
+
+### 4. Start Backend
+```bash
+cd backend
+./start-backend.sh  # Linux/Mac
+# or
+.\start-backend.ps1  # Windows
+```
+
+### 5. Start Frontend
 ```bash
 npm install
-cp .env.example .env
 npm run dev
 ```
 
-Runs on `http://localhost:5173` and proxies `/api` to the backend.
+### 6. Access the Application
+- Frontend: http://localhost:5173
+- Backend: http://localhost:8080
 
-### 2. Backend
+## 📦 Deployment
 
-```powershell
+See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for detailed deployment instructions.
+
+### Quick Deployment Summary
+
+1. **Backend to Render**
+   - Follow instructions in `backend/RENDER_ENV.md`
+   - Set environment variables in Render dashboard
+   - Deploy from GitHub
+
+2. **Redis to Render**
+   - Create Redis instance on Render
+   - Copy Redis URL to backend environment variables
+
+3. **Frontend to Vercel**
+   - Connect GitHub repository to Vercel
+   - Set `VITE_API_BASE_URL` environment variable
+   - Deploy
+
+## 🔐 Security
+
+- Environment variables are never committed to Git
+- JWT secrets are stored in local `.env` files
+- Database uses Supabase connection pooling
+- Sessions managed securely with Redis
+- CORS configured for specific origins
+
+## 📁 Project Structure
+
+```
+uptimewatch/
+├── backend/                 # Spring Boot backend
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/       # Java source code
+│   │   │   └── resources/  # Configuration files
+│   │   └── test/           # Test files
+│   ├── .env.example        # Environment variables template
+│   └── pom.xml             # Maven configuration
+├── src/                    # React frontend
+│   ├── components/         # React components
+│   ├── pages/              # Page components
+│   ├── services/           # API services
+│   └── utils/              # Utility functions
+├── docker-compose.yml      # Redis Docker configuration
+├── .env.example           # Frontend environment template
+└── README.md              # This file
+```
+
+## 🧪 Testing
+
+### Backend Tests
+```bash
 cd backend
-# Generate a JWT secret (PowerShell)
-[Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Minimum 0 -Maximum 256 }))
-
-# Set env vars, then:
-mvn spring-boot:run
+mvn test
 ```
 
-Runs on `http://localhost:8080`.
-
-### Environment Variables
-
-| Variable | Where | Description |
-|---|---|---|
-| `VITE_API_BASE_URL` | `.env` | API base URL (default `/api` via Vite proxy) |
-| `UPTIMEWATCH_JWT_SECRET` | backend env | Base64 JWT signing secret (min 256 bits, required) |
-| `APP_CORS_ALLOWED_ORIGINS` | backend env | Allowed frontend origins (default `localhost:3000,3001`) |
-| `APP_COOKIE_SECURE` / `APP_COOKIE_SAME_SITE` | backend env | Cookie flags for cross-site HTTPS deployments |
-
-## Project Structure
-
-```
-├── src/                  # React frontend
-│   ├── components/       # UI components (dashboard, layout, ui)
-│   ├── context/          # AuthContext
-│   ├── pages/            # Login, Register, Dashboard, etc.
-│   └── services/         # API client (Axios)
-├── backend/              # Spring Boot backend
-│   └── src/main/java/com/uptimewatch/
-│       ├── config/       # Security configuration
-│       ├── controller/   # REST endpoints (AuthController)
-│       ├── security/     # JWT service, cookie resolver, filters
-│       ├── service/      # Auth business logic
-│       └── repository/   # User storage (in-memory)
-└── docs/                 # Phase documentation
+### Frontend Tests
+```bash
+npm test
 ```
 
-## Auth API
+## 📝 Environment Variables
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/auth/register` | Create account |
-| POST | `/api/auth/login` | Login (sets HttpOnly cookie) |
-| POST | `/api/auth/logout` | Logout (clears cookie, revokes token) |
-| GET | `/api/auth/me` | Current user (protected) |
+### Frontend (.env)
+```
+VITE_API_BASE_URL=http://localhost:8080/api
+```
 
-## License
+### Backend (.env)
+```
+SUPABASE_DB_URL=jdbc:postgresql://...
+UPTIMEWATCH_JWT_SECRET=your-secret-here
+REDIS_URL=redis://localhost:6379
+APP_CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
+APP_COOKIE_SECURE=false
+APP_COOKIE_SAME_SITE=Lax
+PORT=8080
+SPRING_PROFILES_ACTIVE=default
+```
 
-MIT — see [LICENSE](LICENSE).
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🆘 Support
+
+For issues and questions:
+- Open an issue on GitHub
+- Check the [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md)
+- Review the [DOCKER_SETUP.md](./DOCKER_SETUP.md)
+
+## 🙏 Acknowledgments
+
+- Supabase for the database hosting
+- Render for backend hosting
+- Vercel for frontend hosting

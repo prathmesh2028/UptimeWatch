@@ -16,18 +16,18 @@ const PasswordInput = ({
   const inputId = id || `password-${Math.random().toString(36).substr(2, 9)}`
 
   const getStrengthColor = (strength) => {
-    if (strength <= 20) return 'bg-red-500'
-    if (strength <= 40) return 'bg-orange-500'
-    if (strength <= 60) return 'bg-yellow-500'
-    if (strength <= 80) return 'bg-green-400'
+    if (strength === 0) return 'bg-red-500'
+    if (strength === 1) return 'bg-orange-500'
+    if (strength === 2) return 'bg-yellow-500'
+    if (strength === 3) return 'bg-green-400'
     return 'bg-green-500'
   }
 
   const getStrengthLabel = (strength) => {
-    if (strength <= 20) return 'Weak'
-    if (strength <= 40) return 'Fair'
-    if (strength <= 60) return 'Good'
-    if (strength <= 80) return 'Strong'
+    if (strength === 0) return 'Weak'
+    if (strength === 1) return 'Fair'
+    if (strength === 2) return 'Good'
+    if (strength === 3) return 'Strong'
     return 'Very Strong'
   }
 
@@ -75,7 +75,7 @@ const PasswordInput = ({
             <div className="h-1.5 flex-1 bg-gray-200 rounded-full overflow-hidden">
               <div
                 className={`h-full ${getStrengthColor(strength)} transition-all duration-300`}
-                style={{ width: `${strength}%` }}
+                style={{ width: `${(strength / 4) * 100}%` }}
               />
             </div>
             <span className="ml-2 text-xs text-gray-600">

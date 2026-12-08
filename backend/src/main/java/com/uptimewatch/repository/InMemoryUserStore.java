@@ -1,14 +1,14 @@
 package com.uptimewatch.repository;
 
 import com.uptimewatch.entity.User;
-import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Component;
 
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Repository
+@Component
 public class InMemoryUserStore implements UserStore {
 
     private final Map<String, User> usersByEmail = new ConcurrentHashMap<>();
