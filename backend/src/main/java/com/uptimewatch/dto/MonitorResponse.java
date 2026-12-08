@@ -1,5 +1,6 @@
 package com.uptimewatch.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -15,13 +16,22 @@ public class MonitorResponse {
     private Integer timeoutSeconds;
     private Integer expectedStatusMin;
     private Integer expectedStatusMax;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime lastCheckedAt;
+
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime nextCheckAt;
+
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime lastSuccessAt;
     private Long lastResponseTimeMs;
     private Integer consecutiveFailures;
     private Integer consecutiveSuccesses;
+
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime createdAt;
+
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime updatedAt;
 
     public MonitorResponse() {
