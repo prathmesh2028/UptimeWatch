@@ -32,8 +32,7 @@ public interface MonitorRepository extends JpaRepository<Monitor, UUID> {
     @Query("SELECT m FROM Monitor m WHERE m.id = :id")
     Optional<Monitor> findByIdWithLock(@Param("id") UUID id);
 
-    @Query("SELECT m FROM Monitor m WHERE m.enabled = true AND m.nextCheckAt <= :now ORDER BY m.nextCheckAt")
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query(value = "SELECT * FROM uptimewatch.monitors WHERE enabled = true AND next_check_at <= :now AND (check_lease_until IS NULL OR check_lease_until < :now) ORDER BY next_check_at FOR UPDATE SKIP LOCKED", nativeQuery = true)
     List<Monitor> findDueMonitorsWithLock(@Param("now") LocalDateTime now);
 
     @Query("SELECT m FROM Monitor m WHERE m.userId = :userId")
@@ -47,4 +46,10 @@ public interface MonitorRepository extends JpaRepository<Monitor, UUID> {
 
     @Query("SELECT m FROM Monitor m WHERE m.userId = :userId AND m.enabled = true")
     List<Monitor> findEnabledByUserId(@Param("userId") UUID userId);
+
+    @Query("SELECT COUNT(m) FROM Monitor m WHERE m.enabled = true")
+    long countEnabledMonitors();
+
+    @Query("SELECT COUNT(m) FROM Monitor m WHERE m.enabled = true AND m.nextCheckAt <= :now AND (m.checkLeaseUntil IS NULL OR m.checkLeaseUntil < :now)")
+    long countDueMonitors(@Param("now") LocalDateTime now);
 }

@@ -1,0 +1,73 @@
+# Render Web Service Configuration - UptimeWatch API
+# This configuration is for the API web service only
+# Monitoring worker should be deployed as a separate Background Worker
+
+services:
+  - type: web
+    name: uptimewatch-api
+    env: java
+    plan: free
+    buildCommand: mvn clean package -DskipTests
+    startCommand: java -jar target/uptimewatch-backend-1.0.0.jar
+    envVars:
+      # Database Configuration
+      - key: SUPABASE_DB_URL
+        sync: false
+
+      # JWT Configuration
+      - key: UPTIMEWATCH_JWT_SECRET
+        sync: false
+
+      # Redis Configuration
+      - key: REDIS_URL
+        sync: false
+
+      # CORS Configuration (Update with your Vercel frontend URL)
+      - key: APP_CORS_ALLOWED_ORIGINS
+        value: https://your-frontend-domain.vercel.app
+
+      # Cookie Configuration (HTTPS in production)
+      - key: APP_COOKIE_SECURE
+        value: true
+
+      - key: APP_COOKIE_SAME_SITE
+        value: None
+
+      # Server Configuration
+      - key: PORT
+        value: 8080
+
+      - key: SPRING_PROFILES_ACTIVE
+        value: default
+
+      # IMPORTANT: Monitoring worker DISABLED for API service
+      - key: MONITORING_WORKER_ENABLED
+        value: false
+
+      # Monitoring Configuration (shared with worker)
+      - key: MONITORING_POLL_INTERVAL_MS
+        value: 5000
+
+      - key: MONITORING_BATCH_SIZE
+        value: 25
+
+      - key: MONITORING_WORKER_CONCURRENCY
+        value: 10
+
+      - key: MONITORING_TIMEOUT_SECONDS
+        value: 10
+
+      - key: MONITORING_MAX_REDIRECTS
+        value: 5
+
+      - key: MONITORING_CHECK_INTERVAL_DEFAULT
+        value: 300
+
+      - key: MONITORING_MIN_CHECK_INTERVAL
+        value: 60
+
+      - key: MONITORING_MAX_TIMEOUT_SECONDS
+        value: 30
+
+      - key: MONITORING_CHECK_RETENTION_DAYS
+        value: 30

@@ -48,7 +48,7 @@ public class MonitorClaimService {
 
         monitorRepository.saveAll(claimed);
 
-        logger.debug("Claimed {} monitors for execution", claimed.size());
+        logger.debug("MONITORING_CLAIMED - count: {}", claimed.size());
         return claimed;
     }
 
@@ -59,10 +59,10 @@ public class MonitorClaimService {
                 monitor.setCheckLeaseToken(null);
                 monitor.setCheckLeaseUntil(null);
                 monitorRepository.save(monitor);
-                logger.debug("Released monitor: {}", monitorId);
+                logger.debug("MONITORING_RELEASED - monitor_id: {}", monitorId);
                 return true;
             }
-            logger.warn("Lease token mismatch for monitor: {}", monitorId);
+            logger.warn("MONITORING_LEASE_MISMATCH - monitor_id: {}", monitorId);
             return false;
         }).orElse(false);
     }
@@ -72,13 +72,28 @@ public class MonitorClaimService {
         LocalDateTime now = LocalDateTime.now();
         List<Monitor> monitors = monitorRepository.findDueMonitors(now);
 
+        int cleanedCount = 0;
         for (Monitor monitor : monitors) {
             if (monitor.getCheckLeaseUntil() != null && monitor.getCheckLeaseUntil().isBefore(now)) {
                 monitor.setCheckLeaseToken(null);
                 monitor.setCheckLeaseUntil(null);
                 monitorRepository.save(monitor);
-                logger.debug("Cleaned up expired lease for monitor: {}", monitor.getId());
+                cleanedCount++;
             }
         }
+
+        if (cleanedCount > 0) {
+            logger.debug("MONITORING_LEASES_CLEANED - count: {}", cleanedCount);
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public int getEnabledMonitorCount() {
+        return (int) monitorRepository.countEnabledMonitors();
+    }
+
+    @Transactional(readOnly = true)
+    public int getDueMonitorCount() {
+        return (int) monitorRepository.countDueMonitors(LocalDateTime.now());
     }
 }

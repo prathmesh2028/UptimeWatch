@@ -1,6 +1,8 @@
 package com.uptimewatch.monitoring;
 
 import com.uptimewatch.entity.Monitor;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -24,10 +26,17 @@ public class MonitoringScheduler {
     private final MonitorClaimService monitorClaimService;
     private final MonitorExecutionService monitorExecutionService;
     private final MonitorResultPersistenceService monitorResultPersistenceService;
+    private final WorkerHeartbeatService workerHeartbeatService;
     private final Executor monitoringTaskExecutor;
 
     @Value("${monitoring.batch.size:25}")
     private int batchSize;
+
+    @Value("${monitoring.poll.interval.ms:5000}")
+    private long pollIntervalMs;
+
+    @Value("${monitoring.worker.concurrency:10}")
+    private int workerConcurrency;
 
     private Instant lastExecutionTime;
     private long totalChecksCompleted = 0;
@@ -36,29 +45,55 @@ public class MonitoringScheduler {
     public MonitoringScheduler(MonitorClaimService monitorClaimService,
                               MonitorExecutionService monitorExecutionService,
                               MonitorResultPersistenceService monitorResultPersistenceService,
+                              WorkerHeartbeatService workerHeartbeatService,
                               Executor monitoringTaskExecutor) {
         this.monitorClaimService = monitorClaimService;
         this.monitorExecutionService = monitorExecutionService;
         this.monitorResultPersistenceService = monitorResultPersistenceService;
+        this.workerHeartbeatService = workerHeartbeatService;
         this.monitoringTaskExecutor = monitoringTaskExecutor;
+    }
+
+    @PostConstruct
+    public void initialize() {
+        logger.info("MONITORING_WORKER_ENABLED - true");
+        logger.info("MONITORING_CONFIGURATION_LOADED - poll_interval_ms: {}, batch_size: {}, max_concurrent_checks: {}",
+                pollIntervalMs, batchSize, workerConcurrency);
+        workerHeartbeatService.initializeWorker();
+        logger.info("MONITORING_WORKER_HEARTBEAT_STARTED - worker_id: {}", workerHeartbeatService.getWorkerId());
+        logger.info("MONITORING_POLLING_STARTED - interval: {}ms", pollIntervalMs);
+    }
+
+    @PreDestroy
+    public void shutdown() {
+        logger.info("MONITORING_WORKER_SHUTDOWN_INITIATED");
+        workerHeartbeatService.shutdownWorker();
     }
 
     @Scheduled(fixedDelayString = "${monitoring.poll.interval.ms:5000}")
     public void processDueMonitors() {
         try {
             lastExecutionTime = Instant.now();
+            workerHeartbeatService.updateHeartbeat();
+
             logger.debug("Monitoring scheduler execution started");
 
             monitorClaimService.cleanupExpiredLeases();
 
             List<Monitor> claimedMonitors = monitorClaimService.claimDueMonitors(batchSize);
 
+            int enabledCount = monitorClaimService.getEnabledMonitorCount();
+            int dueCount = monitorClaimService.getDueMonitorCount();
+
+            workerHeartbeatService.recordPoll(enabledCount, dueCount);
+
             if (claimedMonitors.isEmpty()) {
-                logger.debug("No due monitors to process");
+                logger.debug("No due monitors to process - enabled: {}, due: {}", enabledCount, dueCount);
                 return;
             }
 
-            logger.info("Processing {} claimed monitors", claimedMonitors.size());
+            logger.info("MONITORING_CLAIMED_MONITORS - count: {}", claimedMonitors.size());
+            workerHeartbeatService.recordClaim(claimedMonitors.size());
 
             @SuppressWarnings("unchecked")
             List<CompletableFuture<Void>> futures = (List<CompletableFuture<Void>>) (List<?>) claimedMonitors.stream()
@@ -67,10 +102,10 @@ public class MonitoringScheduler {
 
             CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])).join();
 
-            logger.info("Completed processing {} monitors", claimedMonitors.size());
+            logger.info("MONITORING_BATCH_COMPLETED - processed: {}", claimedMonitors.size());
 
         } catch (Exception e) {
-            logger.error("Error in monitoring scheduler", e);
+            logger.error("MONITORING_SCHEDULER_ERROR", e);
         }
     }
 
@@ -91,15 +126,20 @@ public class MonitoringScheduler {
             );
 
             totalChecksCompleted++;
-            if (result.isFailure()) {
+            boolean success = !result.isFailure();
+            if (!success) {
                 totalChecksFailed++;
             }
 
-            logger.debug("Check completed for monitor: {}, result: {}", monitor.getId(), result.getResult());
+            workerHeartbeatService.recordCheckCompleted(success);
+
+            logger.debug("MONITORING_CHECK_COMPLETED - monitor_id: {}, result: {}, response_time_ms: {}",
+                    monitor.getId(), result.getResult(), result.getResponseTimeMs());
 
         } catch (Exception e) {
-            logger.error("Error processing monitor: {}", monitor.getId(), e);
+            logger.error("MONITORING_CHECK_ERROR - monitor_id: {}", monitor.getId(), e);
             totalChecksFailed++;
+            workerHeartbeatService.recordCheckCompleted(false);
         } finally {
             monitorClaimService.releaseMonitor(monitor.getId(), leaseToken);
         }

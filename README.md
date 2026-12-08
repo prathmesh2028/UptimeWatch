@@ -114,18 +114,18 @@ npm run dev
 
 ## 📦 Deployment
 
-See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for detailed deployment instructions.
+See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for detailed production deployment instructions.
 
 ### Quick Deployment Summary
 
-1. **Backend to Render**
-   - Follow instructions in `backend/RENDER_ENV.md`
+1. **Backend API to Render**
+   - Create Render Web Service using `backend/render.yaml`
    - Set environment variables in Render dashboard
+   - Set `MONITORING_WORKER_ENABLED=false` for API service
    - Deploy from GitHub
 
 2. **Monitoring Worker to Render**
-   - Create a separate Render Background Worker
-   - See [RENDER_WORKER_DEPLOYMENT.md](./RENDER_WORKER_DEPLOYMENT.md) for details
+   - Create Render Background Worker using `backend/render-worker.yaml`
    - Set `MONITORING_WORKER_ENABLED=true` for worker mode
    - Worker and API connect to the same Supabase and Redis
 
@@ -136,7 +136,7 @@ See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for detailed deployment instruc
 4. **Frontend to Vercel**
    - Connect GitHub repository to Vercel
    - Set `VITE_API_BASE_URL` environment variable
-   - Deploy
+   - Deploy using `vercel.json` configuration
 
 ## 🔐 Security
 
@@ -186,8 +186,13 @@ uptimewatch/
 │   └── phase-5.md          # Phase 5 monitoring engine
 ├── docker-compose.yml      # Redis Docker configuration
 ├── .env.example           # Frontend environment template
-├── ENVIRONMENT_VARIABLES.md # Complete configuration guide
-├── RENDER_WORKER_DEPLOYMENT.md # Worker deployment guide
+├── backend/
+│   ├── .env.example       # Backend environment template
+│   ├── render.yaml        # Render API service configuration
+│   └── render-worker.yaml # Render worker configuration
+├── DEPLOYMENT_GUIDE.md    # Production deployment guide
+├── MONITORING_FIX_REPORT.md # Monitoring engine fix report
+├── LOCAL_EXECUTION_INSTRUCTIONS.md # Local testing guide
 └── README.md              # This file
 ```
 
@@ -255,7 +260,7 @@ PORT=8080
 SPRING_PROFILES_ACTIVE=default
 
 # Monitoring Configuration
-MONITORING_WORKER_ENABLED=false
+MONITORING_WORKER_ENABLED=true
 MONITORING_CHECK_INTERVAL_DEFAULT=300
 MONITORING_MIN_CHECK_INTERVAL=60
 MONITORING_TIMEOUT_SECONDS=10
@@ -286,10 +291,9 @@ This project is licensed under the MIT License.
 For issues and questions:
 - Open an issue on GitHub
 - Check the [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md)
-- Review the [DOCKER_SETUP.md](./DOCKER_SETUP.md)
-- See [docs/phase-5.md](./docs/phase-5.md) for monitoring engine details
-- See [ENVIRONMENT_VARIABLES.md](./ENVIRONMENT_VARIABLES.md) for configuration
-- See [RENDER_WORKER_DEPLOYMENT.md](./RENDER_WORKER_DEPLOYMENT.md) for worker deployment
+- Review [LOCAL_EXECUTION_INSTRUCTIONS.md](./LOCAL_EXECUTION_INSTRUCTIONS.md) for local testing
+- See [MONITORING_FIX_REPORT.md](./MONITORING_FIX_REPORT.md) for monitoring engine details
+- See [docs/phase-5.md](./docs/phase-5.md) for monitoring engine implementation
 
 ## 🙏 Acknowledgments
 
