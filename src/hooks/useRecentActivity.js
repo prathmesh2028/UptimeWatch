@@ -91,6 +91,25 @@ export const useRecentActivity = () => {
     await refreshActivities()
   }, [refreshActivities])
 
+  /**
+   * Clear all activity for the current user
+   */
+  const clearActivity = useCallback(async () => {
+    if (!user?.id) {
+      throw new Error('User not authenticated')
+    }
+
+    try {
+      const response = await activityService.clearActivity()
+      // Clear the local activity list
+      setActivities([])
+      return response
+    } catch (err) {
+      console.error('Error clearing activities:', err)
+      throw err
+    }
+  }, [user?.id])
+
   return {
     activities,
     isLoading,
@@ -100,6 +119,7 @@ export const useRecentActivity = () => {
     deleteMonitorActivity,
     updateMonitorActivity,
     refreshAfterMonitoring,
+    clearActivity,
     totalCount: activities.length,
   }
 }

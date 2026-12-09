@@ -40,6 +40,7 @@ const Dashboard = () => {
     deleteMonitorActivity,
     updateMonitorActivity,
     refreshAfterMonitoring,
+    clearActivity,
   } = useRecentActivity()
 
   // Dashboard summary
@@ -159,6 +160,15 @@ const Dashboard = () => {
     return monitors.map(m => m.url)
   }
 
+  const handleClearActivity = async () => {
+    try {
+      await clearActivity()
+      success('Recent activity cleared successfully!')
+    } catch (err) {
+      showError(err.message || 'Failed to clear activity')
+    }
+  }
+
   // Check if user has a valid ID
   if (!user?.id) {
     return (
@@ -208,7 +218,7 @@ const Dashboard = () => {
               />
             )}
           </div>
-          <RecentActivity activities={activities} isLoading={activityLoading} />
+          <RecentActivity activities={activities} isLoading={activityLoading} onClearActivity={handleClearActivity} />
         </div>
       </main>
 

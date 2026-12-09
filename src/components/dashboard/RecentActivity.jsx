@@ -1,8 +1,25 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { History, Plus, Trash2, Edit2 } from 'lucide-react'
 import { getRelativeTime } from '../../utils/dateUtils'
 
-const RecentActivity = ({ activities = [], isLoading = false }) => {
+const RecentActivity = ({ activities = [], isLoading = false, onClearActivity }) => {
+  const [isClearDialogOpen, setIsClearDialogOpen] = useState(false)
+  const [isClearing, setIsClearing] = useState(false)
+
+  const handleClearActivity = async () => {
+    if (!onClearActivity) return
+
+    setIsClearing(true)
+    try {
+      await onClearActivity()
+      setIsClearDialogOpen(false)
+    } catch (err) {
+      console.error('Failed to clear activity:', err)
+    } finally {
+      setIsClearing(false)
+    }
+  }
+
   const getActivityIcon = (type) => {
     switch (type) {
       case 'MONITOR_ADDED':
@@ -64,8 +81,18 @@ const RecentActivity = ({ activities = [], isLoading = false }) => {
 
   return (
     <div className="bg-white rounded-xl border border-gray-200 shadow-card">
-      <div className="px-6 py-5 border-b border-gray-100">
+      <div className="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
         <h2 className="text-base font-semibold text-navy-900">Recent Activity</h2>
+        {onClearActivity && activities.length > 0 && (
+          <button
+            onClick={() => setIsClearDialogOpen(true)}
+            className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-red-600 transition-colors"
+            disabled={isClearing}
+          >
+            <Trash2 className="h-4 w-4" />
+            <span>Clear</span>
+          </button>
+        )}
       </div>
 
       <div className="px-6 py-4">
@@ -83,6 +110,41 @@ const RecentActivity = ({ activities = [], isLoading = false }) => {
           ))}
         </div>
       </div>
+
+      {/* Confirmation Dialog */}
+      {isClearDialogOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div className="bg-white rounded-xl shadow-lg max-w-md w-full mx-4 p-6">
+            <h3 className="text-lg font-semibold text-navy-900 mb-2">Clear all recent activity?</h3>
+            <p className="text-sm text-gray-600 mb-6">
+              Are you sure you want to permanently delete your entire activity history? This action cannot be undone.
+            </p>
+            <div className="flex justify-end gap-3">
+              <button
+                onClick={() => setIsClearDialogOpen(false)}
+                disabled={isClearing}
+                className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleClearActivity}
+                disabled={isClearing}
+                className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              >
+                {isClearing ? (
+                  <>
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                    <span>Clearing...</span>
+                  </>
+                ) : (
+                  'Clear All Activity'
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

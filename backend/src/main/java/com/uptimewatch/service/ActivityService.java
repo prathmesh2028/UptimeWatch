@@ -1,6 +1,7 @@
 package com.uptimewatch.service;
 
 import com.uptimewatch.dto.ActivityEventResponse;
+import com.uptimewatch.dto.ClearActivityResponse;
 import com.uptimewatch.entity.ActivityEvent;
 import com.uptimewatch.repository.ActivityEventRepository;
 import org.springframework.stereotype.Service;
@@ -97,5 +98,11 @@ public class ActivityService {
                 event.getMessage(),
                 event.getCreatedAt()
         );
+    }
+
+    @Transactional
+    public ClearActivityResponse clearUserActivity(UUID userId) {
+        long deletedCount = activityEventRepository.deleteByUserId(userId);
+        return new ClearActivityResponse("Activity history cleared successfully", deletedCount);
     }
 }

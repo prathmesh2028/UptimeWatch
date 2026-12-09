@@ -1,6 +1,7 @@
 package com.uptimewatch.controller;
 
 import com.uptimewatch.dto.ActivityEventResponse;
+import com.uptimewatch.dto.ClearActivityResponse;
 import com.uptimewatch.service.ActivityService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -27,6 +28,14 @@ public class ActivityController {
         UUID userId = getUserIdFromJwt(jwt);
         List<ActivityEventResponse> activities = activityService.getRecentActivity(userId, limit);
         return ResponseEntity.ok(activities);
+    }
+
+    @DeleteMapping
+    public ResponseEntity<ClearActivityResponse> clearActivity(
+            @AuthenticationPrincipal Jwt jwt) {
+        UUID userId = getUserIdFromJwt(jwt);
+        ClearActivityResponse response = activityService.clearUserActivity(userId);
+        return ResponseEntity.ok(response);
     }
 
     private UUID getUserIdFromJwt(Jwt jwt) {
