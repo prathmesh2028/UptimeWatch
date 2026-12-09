@@ -30,6 +30,12 @@ class WakeUpService {
    * @throws {Error} If backend doesn't wake up within timeout
    */
   async wakeUp() {
+    // Skip wake-up for localhost since backend is always running
+    const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api'
+    if (API_BASE_URL.includes('localhost') || API_BASE_URL.includes('127.0.0.1')) {
+      return
+    }
+
     const startTime = Date.now()
 
     for (let attempt = 0; attempt < this.maxRetries; attempt++) {
@@ -78,6 +84,12 @@ class WakeUpService {
    * @returns {Promise<void>}
    */
   async wakeUpWithProgress(onProgress) {
+    // Skip wake-up for localhost since backend is always running
+    const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api'
+    if (API_BASE_URL.includes('localhost') || API_BASE_URL.includes('127.0.0.1')) {
+      return
+    }
+
     const startTime = Date.now()
 
     for (let attempt = 0; attempt < this.maxRetries; attempt++) {

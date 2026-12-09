@@ -36,6 +36,11 @@ export const useMonitors = () => {
     }
 
     fetchMonitors()
+
+    // Poll for updates every 30 seconds to keep "Last check" times current
+    const intervalId = setInterval(fetchMonitors, 30000)
+
+    return () => clearInterval(intervalId)
   }, [user?.id])
 
   /**
