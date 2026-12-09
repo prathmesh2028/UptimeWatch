@@ -1,302 +1,185 @@
 # UptimeWatch
 
-A modern website monitoring application built with React, Spring Boot, Supabase, and Redis.
+**Never Miss a Moment of Downtime.**
 
-## 🚀 Features
+<div align="center">
 
-### Core Monitoring
-- **Genuine HTTP Health Checks** - Real-time website monitoring with actual HTTP requests
-- **Response Time Tracking** - Measure and display actual response times in milliseconds
-- **Incident Management** - Automatic incident creation and resolution with downtime tracking
-- **State Machine** - Deterministic state transitions (PENDING → UP/DOWN → PAUSED)
-- **Check History** - Complete history of all health checks with pagination
-- **Uptime Statistics** - 30-day check-based availability percentage calculation
-- **SSRF Protection** - Comprehensive security against Server-Side Request Forgery attacks
-- **DNS Rebinding Prevention** - Validates DNS resolution to prevent rebinding attacks
-- **Multi-Instance Safe** - PostgreSQL row locking with SKIP LOCKED for concurrent workers
-- **Background Worker** - Independent monitoring worker that runs without browser interaction
+![heartbeat](heartbeat.png)
 
-### User Features
-- User authentication with JWT
-- Activity tracking and logging
-- Responsive dashboard
-- Secure session management with Redis
-- PostgreSQL database via Supabase
-- Monitor pause/resume functionality
-- Manual check-now trigger
+[![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.5-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?logo=supabase&logoColor=white)](https://supabase.com/)
+[![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)](https://redis.io/)
+[![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com/)
+[![Render](https://img.shields.io/badge/Render-46E3B7?logo=render&logoColor=black)](https://render.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## 🛠️ Tech Stack
+</div>
+
+UptimeWatch is a full-stack website uptime monitoring platform that continuously checks registered websites, measures response times, detects downtime and tracks availability through a centralized dashboard.
+
+---
+
+## About UptimeWatch
+
+Website downtime causes lost revenue, brand damage and poor user experience. UptimeWatch automatically detects downtime, records incidents, and provides visibility into uptime statistics with real-time dashboards and historical monitoring data.
+
+---
+
+## Key Features
+
+| Authentication | Monitoring | Dashboard |
+|----------------|------------|-----------|
+| 🔐 JWT Authentication | ⏱️ HTTP Health Checks | 📊 Real-time Statistics |
+| 🔑 Redis Session Management | 📡 Response Time Tracking | 📈 Uptime Calculation |
+| 🍪 HttpOnly Cookie Security | ⚠️ Downtime Detection | 📝 Incident History |
+| 🛡️ CSRF Protection | 🔄 Automatic Recovery | ⏸️ Pause/Resume Monitors |
+| 🚫 SSRF Protection | 🔒 Private IP Blocking | 🎯 User-Specific Data |
+
+---
+
+## Dashboard Preview
+
+![heartbeat](heartbeat.png)
+
+---
+
+## System Architecture
+
+```mermaid
+graph TB
+    Browser[Browser] --> React[React + Tailwind]
+    React -->|Axios / REST| SpringBoot[Spring Boot API]
+    SpringBoot --> SpringSecurity[Spring Security + JWT]
+    SpringBoot --> RedisSession[Redis Session Store]
+    SpringBoot -->|JPA / Hibernate| Supabase[(Supabase PostgreSQL)]
+    Scheduler[Monitoring Worker] --> HTTP[HTTP Health Checker]
+    HTTP --> Web[Websites]
+    HTTP -->|Results| Supabase
+    React --> Vercel[Vercel]
+    SpringBoot --> Render[Render]
+    Scheduler --> Render
+```
+
+---
+
+## Technology Stack
 
 ### Frontend
-- React 18
-- Vite
-- Tailwind CSS
-- Lucide Icons
+[![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.14-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Vite](https://img.shields.io/badge/Vite-5.4.10-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![React Router](https://img.shields.io/badge/React%20Router-6.26.2-CA4245?logo=reactrouter&logoColor=white)](https://reactrouter.com/)
+[![Axios](https://img.shields.io/badge/Axios-1.7.7-5A29E4?logo=axios&logoColor=white)](https://axios-http.com/)
+[![Lucide](https://img.shields.io/badge/Lucide-0.451.0-8892BF?logo=lucide&logoColor=white)](https://lucide.dev/)
 
 ### Backend
-- Java 23
-- Spring Boot 3.3
-- Spring Security
-- Spring Data JPA
-- Spring Data Redis
-- Flyway (Database Migrations)
-- PostgreSQL (Supabase)
-- Redis (Session Management)
+[![Java](https://img.shields.io/badge/Java-23-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.5-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Spring Security](https://img.shields.io/badge/Spring%20Security-6DB33F?logo=springsecurity&logoColor=white)](https://spring.io/projects/spring-security)
+[![Spring Data JPA](https://img.shields.io/badge/Spring%20Data%20JPA-6DB33F?logo=spring&logoColor=white)](https://spring.io/projects/spring-data-jpa)
+[![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apachemaven&logoColor=white)](https://maven.apache.org/)
 
-### Monitoring Engine
-- Background Worker with Scheduled Polling
-- PostgreSQL Row Locking (SKIP LOCKED)
-- Bounded Thread Pool (10 parallel checks)
-- HTTP Client with SSRF Protection
-- DNS Resolution Validation
-- IPv4/IPv6 Address Validation
-- Cloud Metadata Endpoint Blocking
+### Database & Infrastructure
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?logo=supabase&logoColor=white)](https://supabase.com/)
+[![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)](https://redis.io/)
+[![JWT](https://img.shields.io/badge/JWT-0.12.6-FF0055?logo=jsonwebtokens&logoColor=white)](https://jwt.io/)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![Render](https://img.shields.io/badge/Render-46E3B7?logo=render&logoColor=black)](https://render.com/)
+[![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com/)
 
-### Infrastructure
-- Supabase (Database)
-- Redis (Sessions)
-- Vercel (Frontend hosting)
-- Render (Backend hosting)
+---
 
-## 📋 Prerequisites
+## How It Works
 
-- Node.js 18+
-- Java 23+
-- Maven
-- Docker & Docker Compose
-- Git
+**Authentication**: Register/Login → BCrypt verify → JWT generate → Redis session → HttpOnly cookie → Spring Security protect
 
-## 🏃 Quick Start
+**Monitoring**: Add monitor → Supabase store → Worker polls (5s) → HTTP check → Measure response → Persist result → Update state → Detect incident → Dashboard refresh
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/yourusername/uptimewatch.git
-cd uptimewatch
+---
+
+## Database Overview
+
+**Supabase PostgreSQL**: Users, monitors, check history, incidents, activity events
+
+**Redis**: JWT sessions, expiration, revocation
+
+[Database & Data Model Documentation](docs/DATABASE_AND_DATA_MODEL.md)
+
+---
+
+## Project Structure
+
+```
+UptimeWatch/
+├── backend/          # Spring Boot application
+├── src/
+│   ├── components/  # React components
+│   ├── pages/        # Page components
+│   ├── context/      # React context providers
+│   ├── services/     # API services
+│   ├── hooks/        # Custom React hooks
+│   └── utils/        # Utility functions
+├── docs/             # Developer Handbook
+├── docker-compose.yml
+├── package.json
+└── README.md
 ```
 
-### 2. Set Up Environment Variables
+---
 
-#### Frontend
-```bash
-cp .env.example .env
-# Edit .env with your local API URL
-```
+## Quick Start
 
-#### Backend
-```bash
+**Prerequisites**: Java 23+, Maven, Node.js, npm, Docker, Redis, Supabase account
+
+```powershell
+# Start Redis
+docker compose up -d
+
+# Configure backend/.env with Supabase and JWT secret
+
+# Start backend
 cd backend
-cp .env.example .env
-# Edit .env with your Supabase and Redis credentials
-```
+mvn spring-boot:run
 
-### 3. Start Redis (Docker)
-```bash
-docker-compose up -d
-```
-
-### 4. Start Backend
-```bash
-cd backend
-./start-backend.sh  # Linux/Mac
-# or
-.\start-backend.ps1  # Windows
-```
-
-### 5. Start Frontend
-```bash
+# Start frontend
 npm install
 npm run dev
 ```
 
-### 6. Access the Application
-- Frontend: http://localhost:5173
-- Backend: http://localhost:8080
+Access at http://localhost:5173
 
-## 📦 Deployment
+[Development, Deployment & Testing Guide](docs/DEVELOPMENT_DEPLOYMENT_AND_TESTING.md)
 
-See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for detailed production deployment instructions.
+---
 
-### Quick Deployment Summary
+## Documentation
 
-1. **Backend API to Render**
-   - Create Render Web Service using `backend/render.yaml`
-   - Set environment variables in Render dashboard
-   - Set `MONITORING_WORKER_ENABLED=false` for API service
-   - Deploy from GitHub
+- [Project Overview](docs/PROJECT_OVERVIEW.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [JWT Authentication](docs/JWT.md)
+- [Database & Data Model](docs/DATABASE_AND_DATA_MODEL.md)
+- [Monitoring Engine](docs/MONITORING_ENGINE.md)
+- [Technology Stack](docs/TECHNOLOGY_STACK.md)
+- [Development, Deployment & Testing](docs/DEVELOPMENT_DEPLOYMENT_AND_TESTING.md)
+- [Codebase Map](docs/CODEBASE_MAP.md)
+- [Documentation Index](docs/README.md)
 
-2. **Monitoring Worker to Render**
-   - Create Render Background Worker using `backend/render-worker.yaml`
-   - Set `MONITORING_WORKER_ENABLED=true` for worker mode
-   - Worker and API connect to the same Supabase and Redis
+---
 
-3. **Redis to Render**
-   - Create Redis instance on Render
-   - Copy Redis URL to backend environment variables
+## Project Status
 
-4. **Frontend to Vercel**
-   - Connect GitHub repository to Vercel
-   - Set `VITE_API_BASE_URL` environment variable
-   - Deploy using `vercel.json` configuration
+**Implemented**: JWT auth, Redis sessions, monitor management, HTTP health checks, response time tracking, uptime calculation, downtime detection, incidents, automatic recovery, SSRF protection, real-time dashboard
 
-## 🔐 Security
+**Future**: Email notifications, advanced analytics, historical reports, public status pages, additional alerting integrations
 
-- Environment variables are never committed to Git
-- JWT secrets are stored in local `.env` files
-- Database uses Supabase connection pooling
-- Sessions managed securely with Redis
-- CORS configured for specific origins
-- **SSRF Protection** - Comprehensive URL validation blocking private IPs, localhost, and cloud metadata
-- **DNS Rebinding Prevention** - Validates DNS resolution before HTTP requests
-- **Port Restrictions** - Only HTTP (80) and HTTPS (443) ports allowed
-- **User Data Isolation** - All monitoring data scoped to authenticated user
-- **JWT Session Allowlist** - Redis-backed active session management with revocation
+---
 
-## 📁 Project Structure
+## License
 
-```
-uptimewatch/
-├── backend/                 # Spring Boot backend
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/       # Java source code
-│   │   │   │   └── com/uptimewatch/
-│   │   │   │       ├── controller/     # REST controllers
-│   │   │   │       ├── dto/            # Data transfer objects
-│   │   │   │       ├── entity/         # JPA entities
-│   │   │   │       ├── monitoring/     # Monitoring engine
-│   │   │   │       ├── repository/     # JPA repositories
-│   │   │   │       ├── security/       # Security configuration
-│   │   │   │       ├── service/        # Business logic
-│   │   │   │       └── UptimeWatchApplication.java
-│   │   │   └── resources/
-│   │   │       ├── application.yml    # Spring configuration
-│   │   │       └── db/migration/      # Flyway migrations
-│   │   └── test/           # Test files
-│   ├── .env.example        # Environment variables template
-│   └── pom.xml             # Maven configuration
-├── src/                    # React frontend
-│   ├── components/         # React components
-│   ├── pages/              # Page components
-│   ├── services/           # API services
-│   ├── hooks/              # Custom React hooks
-│   ├── context/            # React context providers
-│   └── utils/              # Utility functions
-├── docs/                   # Documentation
-│   ├── phase-4.md          # Phase 4 documentation
-│   └── phase-5.md          # Phase 5 monitoring engine
-├── docker-compose.yml      # Redis Docker configuration
-├── .env.example           # Frontend environment template
-├── backend/
-│   ├── .env.example       # Backend environment template
-│   ├── render.yaml        # Render API service configuration
-│   └── render-worker.yaml # Render worker configuration
-├── DEPLOYMENT_GUIDE.md    # Production deployment guide
-├── MONITORING_FIX_REPORT.md # Monitoring engine fix report
-├── LOCAL_EXECUTION_INSTRUCTIONS.md # Local testing guide
-└── README.md              # This file
-```
+MIT License - see [LICENSE](LICENSE)
 
-## 🧪 Testing
+---
 
-### Backend Tests
-```bash
-cd backend
-mvn test
-```
-
-### Frontend Tests
-```bash
-npm test
-```
-
-## 🔧 Monitoring Engine Architecture
-
-The monitoring engine consists of several key components:
-
-### Backend Components
-- **MonitoringScheduler** - Background worker with 5-second polling interval
-- **MonitorClaimService** - PostgreSQL row locking with SKIP LOCKED for multi-instance safety
-- **MonitorExecutionService** - Executes health checks with bounded concurrency
-- **MonitorResultPersistenceService** - Persists results and manages state transitions
-- **IncidentService** - Manages incident lifecycle (creation, resolution)
-- **HttpMonitoringClient** - HTTP client with redirect handling and timeout management
-- **SafeUrlValidator** - SSRF protection with DNS rebinding prevention
-- **MonitoringCleanupService** - Scheduled cleanup of old check records
-
-### State Machine
-- **PENDING** → **UP**: First successful check
-- **PENDING/UP** → **DOWN**: 2 consecutive failures (creates incident)
-- **DOWN** → **UP**: 2 consecutive successes (resolves incident)
-- **PAUSED**: Manual pause, no checks performed
-
-### Database Schema
-- **monitors** - Extended with 17 monitoring fields (intervals, timeouts, status tracking, lease management)
-- **monitor_checks** - Stores individual health check results with timestamps and response times
-- **incidents** - Stores downtime incidents with duration tracking and status
-
-See [docs/phase-5.md](./docs/phase-5.md) for complete implementation details.
-
-## 📝 Environment Variables
-
-### Frontend (.env)
-```
-VITE_API_BASE_URL=http://localhost:8080/api
-```
-
-### Backend (.env)
-```
-# Database & Authentication
-SUPABASE_DB_URL=jdbc:postgresql://...
-UPTIMEWATCH_JWT_SECRET=your-secret-here
-REDIS_URL=redis://localhost:6379
-
-# CORS & Cookies
-APP_CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
-APP_COOKIE_SECURE=false
-APP_COOKIE_SAME_SITE=Lax
-
-# Server
-PORT=8080
-SPRING_PROFILES_ACTIVE=default
-
-# Monitoring Configuration
-MONITORING_WORKER_ENABLED=true
-MONITORING_CHECK_INTERVAL_DEFAULT=300
-MONITORING_MIN_CHECK_INTERVAL=60
-MONITORING_TIMEOUT_SECONDS=10
-MONITORING_MAX_TIMEOUT_SECONDS=30
-MONITORING_MAX_REDIRECTS=5
-MONITORING_BATCH_SIZE=25
-MONITORING_WORKER_CONCURRENCY=10
-MONITORING_POLL_INTERVAL_MS=5000
-MONITORING_CHECK_RETENTION_DAYS=30
-```
-
-See [ENVIRONMENT_VARIABLES.md](./ENVIRONMENT_VARIABLES.md) for complete configuration details.
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 🆘 Support
-
-For issues and questions:
-- Open an issue on GitHub
-- Check the [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md)
-- Review [LOCAL_EXECUTION_INSTRUCTIONS.md](./LOCAL_EXECUTION_INSTRUCTIONS.md) for local testing
-- See [MONITORING_FIX_REPORT.md](./MONITORING_FIX_REPORT.md) for monitoring engine details
-- See [docs/phase-5.md](./docs/phase-5.md) for monitoring engine implementation
-
-## 🙏 Acknowledgments
-
-- Supabase for the database hosting
-- Render for backend hosting
-- Vercel for frontend hosting
+Built with Java, React and a passion for reliable software.
