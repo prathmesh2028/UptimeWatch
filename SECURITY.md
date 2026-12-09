@@ -6,7 +6,7 @@ If you discover a security vulnerability, please report it responsibly:
 
 1. **Do not** create a public issue
 2. **Do not** disclose the vulnerability publicly
-3. **Send an email** to: security@yourdomain.com
+3. **Send an email** to: badheprathmesh2028@gmail.com
 4. Include details about the vulnerability and steps to reproduce
 
 ## Security Best Practices
