@@ -102,7 +102,11 @@ public class ActivityService {
 
     @Transactional
     public ClearActivityResponse clearUserActivity(UUID userId) {
-        long deletedCount = activityEventRepository.deleteByUserId(userId);
-        return new ClearActivityResponse("Activity history cleared successfully", deletedCount);
+        try {
+            long deletedCount = activityEventRepository.deleteByUserId(userId);
+            return new ClearActivityResponse("Activity history cleared successfully", deletedCount);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to clear user activity: " + e.getMessage(), e);
+        }
     }
 }
