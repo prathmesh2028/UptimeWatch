@@ -1,6 +1,5 @@
 # Render Web Service Configuration - UptimeWatch API
-# This configuration is for the API web service only
-# Monitoring worker should be deployed as a separate Background Worker
+# This configuration runs both API and monitoring in the same process (free tier compatible)
 
 services:
   - type: web
@@ -24,7 +23,7 @@ services:
 
       # CORS Configuration (Update with your Vercel frontend URL)
       - key: APP_CORS_ALLOWED_ORIGINS
-        value: https://your-frontend-domain.vercel.app
+        value: https://uptimewatchweb.vercel.app
 
       # Cookie Configuration (HTTPS in production)
       - key: APP_COOKIE_SECURE
@@ -40,9 +39,9 @@ services:
       - key: SPRING_PROFILES_ACTIVE
         value: default
 
-      # IMPORTANT: Monitoring worker DISABLED for API service
+      # IMPORTANT: Monitoring ENABLED in same process (free tier compatible)
       - key: MONITORING_WORKER_ENABLED
-        value: false
+        value: true
 
       # Monitoring Configuration (shared with worker)
       - key: MONITORING_POLL_INTERVAL_MS
