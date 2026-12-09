@@ -6,6 +6,7 @@ services:
   - type: worker
     name: uptimewatch-monitoring-worker
     plan: free
+    runtime: docker
     dockerContext: ./backend
     dockerfilePath: ./backend/Dockerfile
     envVars:
