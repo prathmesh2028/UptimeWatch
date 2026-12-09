@@ -7,8 +7,8 @@ services:
     name: uptimewatch-monitoring-worker
     env: java
     plan: free
-    buildCommand: mvn clean package -DskipTests
-    startCommand: java -jar target/uptimewatch-backend-1.0.0.jar
+    buildCommand: cd backend && mvn clean package -DskipTests
+    startCommand: java -jar backend/target/uptimewatch-backend-1.0.0.jar
     envVars:
       # Database Configuration (Same as API service)
       - key: SUPABASE_DB_URL
@@ -24,7 +24,7 @@ services:
 
       # CORS Configuration (Not needed for worker, but required by app)
       - key: APP_CORS_ALLOWED_ORIGINS
-        value: https://your-frontend-domain.vercel.app
+        value: https://uptimewatchweb.vercel.app
 
       # Cookie Configuration (Not needed for worker, but required by app)
       - key: APP_COOKIE_SECURE
