@@ -1,7 +1,7 @@
 package com.uptimewatch.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 public class MonitorResponse {
@@ -16,23 +16,23 @@ public class MonitorResponse {
     private Integer timeoutSeconds;
     private Integer expectedStatusMin;
     private Integer expectedStatusMax;
-    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    private LocalDateTime lastCheckedAt;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "UTC")
+    private Instant lastCheckedAt;
 
-    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    private LocalDateTime nextCheckAt;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "UTC")
+    private Instant nextCheckAt;
 
-    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    private LocalDateTime lastSuccessAt;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "UTC")
+    private Instant lastSuccessAt;
     private Long lastResponseTimeMs;
     private Integer consecutiveFailures;
     private Integer consecutiveSuccesses;
 
-    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    private LocalDateTime createdAt;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "UTC")
+    private Instant createdAt;
 
-    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    private LocalDateTime updatedAt;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "UTC")
+    private Instant updatedAt;
 
     public MonitorResponse() {
     }
@@ -40,9 +40,9 @@ public class MonitorResponse {
     public MonitorResponse(UUID id, UUID userId, String name, String url, String status,
                           Boolean enabled, Integer checkIntervalSeconds, Integer timeoutSeconds,
                           Integer expectedStatusMin, Integer expectedStatusMax,
-                          LocalDateTime lastCheckedAt, LocalDateTime nextCheckAt, LocalDateTime lastSuccessAt,
+                          Instant lastCheckedAt, Instant nextCheckAt, Instant lastSuccessAt,
                           Long lastResponseTimeMs, Integer consecutiveFailures, Integer consecutiveSuccesses,
-                          LocalDateTime createdAt, LocalDateTime updatedAt) {
+                          Instant createdAt, Instant updatedAt) {
         this.id = id;
         this.userId = userId;
         this.name = name;
@@ -143,27 +143,27 @@ public class MonitorResponse {
         this.expectedStatusMax = expectedStatusMax;
     }
 
-    public LocalDateTime getLastCheckedAt() {
+    public Instant getLastCheckedAt() {
         return lastCheckedAt;
     }
 
-    public void setLastCheckedAt(LocalDateTime lastCheckedAt) {
+    public void setLastCheckedAt(Instant lastCheckedAt) {
         this.lastCheckedAt = lastCheckedAt;
     }
 
-    public LocalDateTime getNextCheckAt() {
+    public Instant getNextCheckAt() {
         return nextCheckAt;
     }
 
-    public void setNextCheckAt(LocalDateTime nextCheckAt) {
+    public void setNextCheckAt(Instant nextCheckAt) {
         this.nextCheckAt = nextCheckAt;
     }
 
-    public LocalDateTime getLastSuccessAt() {
+    public Instant getLastSuccessAt() {
         return lastSuccessAt;
     }
 
-    public void setLastSuccessAt(LocalDateTime lastSuccessAt) {
+    public void setLastSuccessAt(Instant lastSuccessAt) {
         this.lastSuccessAt = lastSuccessAt;
     }
 
@@ -191,19 +191,19 @@ public class MonitorResponse {
         this.consecutiveSuccesses = consecutiveSuccesses;
     }
 
-    public LocalDateTime getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
-    public LocalDateTime getUpdatedAt() {
+    public Instant getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(LocalDateTime updatedAt) {
+    public void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
     }
 }

@@ -10,7 +10,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -39,7 +39,7 @@ public class MonitorResultPersistenceService {
 
     @Transactional
     public void persistCheckResult(UUID monitorId, UUID userId, UUID checkRunId,
-                                   MonitoringResult result, LocalDateTime checkedAt) {
+                                   MonitoringResult result, Instant checkedAt) {
         if (monitorCheckRepository.existsByCheckRunId(checkRunId)) {
             logger.warn("Check run ID already exists, skipping persistence: {}", checkRunId);
             return;
@@ -50,7 +50,7 @@ public class MonitorResultPersistenceService {
                 userId,
                 checkRunId,
                 checkedAt,
-                LocalDateTime.now(),
+                Instant.now(),
                 Long.valueOf(result.getResponseTimeMs()),
                 result.getHttpStatusCode().orElse(null),
                 result.getResult(),
@@ -63,7 +63,7 @@ public class MonitorResultPersistenceService {
         updateMonitorState(monitorId, result, checkedAt);
     }
 
-    private void updateMonitorState(UUID monitorId, MonitoringResult result, LocalDateTime checkedAt) {
+    private void updateMonitorState(UUID monitorId, MonitoringResult result, Instant checkedAt) {
         Optional<Monitor> monitorOpt = monitorRepository.findById(monitorId);
         if (monitorOpt.isEmpty()) {
             logger.warn("Monitor not found for check result: {}", monitorId);
@@ -86,7 +86,7 @@ public class MonitorResultPersistenceService {
         monitorRepository.save(monitor);
     }
 
-    private void handleSuccessfulCheck(Monitor monitor, LocalDateTime checkedAt) {
+    private void handleSuccessfulCheck(Monitor monitor, Instant checkedAt) {
         monitor.setLastSuccessAt(checkedAt);
         monitor.setConsecutiveSuccesses(monitor.getConsecutiveSuccesses() + 1);
         monitor.setConsecutiveFailures(0);
@@ -107,7 +107,7 @@ public class MonitorResultPersistenceService {
         }
     }
 
-    private void handleFailedCheck(Monitor monitor, LocalDateTime checkedAt, MonitoringResult result) {
+    private void handleFailedCheck(Monitor monitor, Instant checkedAt, MonitoringResult result) {
         monitor.setConsecutiveFailures(monitor.getConsecutiveFailures() + 1);
         monitor.setConsecutiveSuccesses(0);
 
@@ -135,7 +135,7 @@ public class MonitorResultPersistenceService {
             return;
         }
 
-        LocalDateTime nextCheck = LocalDateTime.now().plusSeconds(monitor.getCheckIntervalSeconds());
+        Instant nextCheck = Instant.now().plusSeconds(monitor.getCheckIntervalSeconds());
         monitor.setNextCheckAt(nextCheck);
     }
 }

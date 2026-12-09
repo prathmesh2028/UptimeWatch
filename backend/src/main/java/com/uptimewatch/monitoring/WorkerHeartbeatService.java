@@ -8,7 +8,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 @Service
@@ -37,7 +37,7 @@ public class WorkerHeartbeatService {
                 });
 
         heartbeat.setStatus("RUNNING");
-        heartbeat.setLastHeartbeatAt(LocalDateTime.now());
+        heartbeat.setLastHeartbeatAt(Instant.now());
         workerHeartbeatRepository.save(heartbeat);
 
         logger.info("MONITORING_SCHEDULER_INITIALIZED - worker_id: {}", workerId);
@@ -48,7 +48,7 @@ public class WorkerHeartbeatService {
         WorkerHeartbeat heartbeat = workerHeartbeatRepository.findByWorkerId(workerId)
                 .orElseThrow(() -> new IllegalStateException("Worker heartbeat not found"));
 
-        heartbeat.setLastHeartbeatAt(LocalDateTime.now());
+        heartbeat.setLastHeartbeatAt(Instant.now());
         workerHeartbeatRepository.save(heartbeat);
     }
 
@@ -57,7 +57,7 @@ public class WorkerHeartbeatService {
         WorkerHeartbeat heartbeat = workerHeartbeatRepository.findByWorkerId(workerId)
                 .orElseThrow(() -> new IllegalStateException("Worker heartbeat not found"));
 
-        heartbeat.setLastPollAt(LocalDateTime.now());
+        heartbeat.setLastPollAt(Instant.now());
         heartbeat.setEnabledMonitorsCount(enabledMonitors);
         heartbeat.setDueMonitorsCount(dueMonitors);
         workerHeartbeatRepository.save(heartbeat);
@@ -68,7 +68,7 @@ public class WorkerHeartbeatService {
         WorkerHeartbeat heartbeat = workerHeartbeatRepository.findByWorkerId(workerId)
                 .orElseThrow(() -> new IllegalStateException("Worker heartbeat not found"));
 
-        heartbeat.setLastClaimedAt(LocalDateTime.now());
+        heartbeat.setLastClaimedAt(Instant.now());
         heartbeat.setLeasedMonitorsCount(leasedCount);
         workerHeartbeatRepository.save(heartbeat);
     }
@@ -78,7 +78,7 @@ public class WorkerHeartbeatService {
         WorkerHeartbeat heartbeat = workerHeartbeatRepository.findByWorkerId(workerId)
                 .orElseThrow(() -> new IllegalStateException("Worker heartbeat not found"));
 
-        heartbeat.setLastCheckCompletedAt(LocalDateTime.now());
+        heartbeat.setLastCheckCompletedAt(Instant.now());
         heartbeat.setTotalChecksCompleted(heartbeat.getTotalChecksCompleted() + 1);
         if (!success) {
             heartbeat.setTotalChecksFailed(heartbeat.getTotalChecksFailed() + 1);
@@ -92,7 +92,7 @@ public class WorkerHeartbeatService {
                 .orElseThrow(() -> new IllegalStateException("Worker heartbeat not found"));
 
         heartbeat.setStatus("STOPPED");
-        heartbeat.setLastHeartbeatAt(LocalDateTime.now());
+        heartbeat.setLastHeartbeatAt(Instant.now());
         workerHeartbeatRepository.save(heartbeat);
 
         logger.info("MONITORING_WORKER_STOPPED - worker_id: {}", workerId);

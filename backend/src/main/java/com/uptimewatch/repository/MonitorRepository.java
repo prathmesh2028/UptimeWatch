@@ -8,7 +8,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import jakarta.persistence.LockModeType;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -26,14 +26,14 @@ public interface MonitorRepository extends JpaRepository<Monitor, UUID> {
     void deleteByIdAndUserId(UUID id, UUID userId);
 
     @Query("SELECT m FROM Monitor m WHERE m.enabled = true AND m.nextCheckAt <= :now ORDER BY m.nextCheckAt")
-    List<Monitor> findDueMonitors(@Param("now") LocalDateTime now);
+    List<Monitor> findDueMonitors(@Param("now") Instant now);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT m FROM Monitor m WHERE m.id = :id")
     Optional<Monitor> findByIdWithLock(@Param("id") UUID id);
 
     @Query(value = "SELECT * FROM uptimewatch.monitors WHERE enabled = true AND next_check_at <= :now AND (check_lease_until IS NULL OR check_lease_until < :now) ORDER BY next_check_at FOR UPDATE SKIP LOCKED", nativeQuery = true)
-    List<Monitor> findDueMonitorsWithLock(@Param("now") LocalDateTime now);
+    List<Monitor> findDueMonitorsWithLock(@Param("now") Instant now);
 
     @Query("SELECT m FROM Monitor m WHERE m.userId = :userId")
     List<Monitor> findByUserId(@Param("userId") UUID userId);
@@ -51,5 +51,5 @@ public interface MonitorRepository extends JpaRepository<Monitor, UUID> {
     long countEnabledMonitors();
 
     @Query("SELECT COUNT(m) FROM Monitor m WHERE m.enabled = true AND m.nextCheckAt <= :now AND (m.checkLeaseUntil IS NULL OR m.checkLeaseUntil < :now)")
-    long countDueMonitors(@Param("now") LocalDateTime now);
+    long countDueMonitors(@Param("now") Instant now);
 }

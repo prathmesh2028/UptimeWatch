@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { MoreVertical, ExternalLink, Clock, Pause, Play } from 'lucide-react'
 import Button from '../ui/Button'
-import { formatDate, getRelativeTime } from '../../utils/dateUtils'
+import RelativeTime from '../ui/RelativeTime'
 
 const MonitorCard = ({ monitor, onEdit, onDelete, onView, onPause, onResume }) => {
   const [showMenu, setShowMenu] = useState(false)
@@ -82,7 +82,7 @@ const MonitorCard = ({ monitor, onEdit, onDelete, onView, onPause, onResume }) =
               <span className="truncate">{monitor.url}</span>
             </a>
             <div className="mt-2 flex items-center gap-4 text-xs text-gray-400">
-              <span>Last check: {monitor.lastCheckedAt ? getRelativeTime(monitor.lastCheckedAt) : 'Never'}</span>
+              <span>Last check: <RelativeTime timestamp={monitor.lastCheckedAt} /></span>
               <span>Response: {formatResponseTime(monitor.lastResponseTimeMs)}</span>
             </div>
           </div>

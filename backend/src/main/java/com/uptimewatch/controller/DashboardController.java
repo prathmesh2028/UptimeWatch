@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 @RestController
@@ -43,7 +43,7 @@ public class DashboardController {
 
         long activeIncidents = incidentService.countOpenIncidents(userId);
 
-        LocalDateTime thirtyDaysAgo = LocalDateTime.now().minusDays(30);
+        Instant thirtyDaysAgo = Instant.now().minusSeconds(30 * 24 * 60 * 60);
         long totalChecks = monitorCheckRepository.countByUserIdAndCheckedAtAfter(userId, thirtyDaysAgo);
         Double overallUptimePercentage = null;
 
@@ -52,7 +52,7 @@ public class DashboardController {
             overallUptimePercentage = (successfulChecks * 100.0) / totalChecks;
         }
 
-        LocalDateTime twentyFourHoursAgo = LocalDateTime.now().minusHours(24);
+        Instant twentyFourHoursAgo = Instant.now().minusSeconds(24 * 60 * 60);
         Long averageResponseTimeMs = monitorCheckRepository.averageResponseTimeByUserIdAndCheckedAtAfter(userId, twentyFourHoursAgo);
 
         DashboardSummaryResponse response = new DashboardSummaryResponse(

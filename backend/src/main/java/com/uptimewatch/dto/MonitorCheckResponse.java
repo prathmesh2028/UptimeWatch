@@ -1,6 +1,7 @@
 package com.uptimewatch.dto;
 
-import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import java.time.Instant;
 import java.util.UUID;
 
 public class MonitorCheckResponse {
@@ -8,21 +9,24 @@ public class MonitorCheckResponse {
     private UUID id;
     private UUID monitorId;
     private UUID userId;
-    private LocalDateTime checkedAt;
-    private LocalDateTime completedAt;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "UTC")
+    private Instant checkedAt;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "UTC")
+    private Instant completedAt;
     private Long responseTimeMs;
     private Integer httpStatusCode;
     private String result;
     private String errorCode;
     private String errorMessage;
-    private LocalDateTime createdAt;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "UTC")
+    private Instant createdAt;
 
     public MonitorCheckResponse() {
     }
 
-    public MonitorCheckResponse(UUID id, UUID monitorId, UUID userId, LocalDateTime checkedAt,
-                               LocalDateTime completedAt, Long responseTimeMs, Integer httpStatusCode,
-                               String result, String errorCode, String errorMessage, LocalDateTime createdAt) {
+    public MonitorCheckResponse(UUID id, UUID monitorId, UUID userId, Instant checkedAt,
+                               Instant completedAt, Long responseTimeMs, Integer httpStatusCode,
+                               String result, String errorCode, String errorMessage, Instant createdAt) {
         this.id = id;
         this.monitorId = monitorId;
         this.userId = userId;
@@ -60,19 +64,19 @@ public class MonitorCheckResponse {
         this.userId = userId;
     }
 
-    public LocalDateTime getCheckedAt() {
+    public Instant getCheckedAt() {
         return checkedAt;
     }
 
-    public void setCheckedAt(LocalDateTime checkedAt) {
+    public void setCheckedAt(Instant checkedAt) {
         this.checkedAt = checkedAt;
     }
 
-    public LocalDateTime getCompletedAt() {
+    public Instant getCompletedAt() {
         return completedAt;
     }
 
-    public void setCompletedAt(LocalDateTime completedAt) {
+    public void setCompletedAt(Instant completedAt) {
         this.completedAt = completedAt;
     }
 
@@ -116,11 +120,11 @@ public class MonitorCheckResponse {
         this.errorMessage = errorMessage;
     }
 
-    public LocalDateTime getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 }

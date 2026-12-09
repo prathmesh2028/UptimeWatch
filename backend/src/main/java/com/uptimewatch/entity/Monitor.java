@@ -2,7 +2,7 @@ package com.uptimewatch.entity;
 
 import com.uptimewatch.monitoring.MonitorStatus;
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 @Entity
@@ -45,13 +45,13 @@ public class Monitor {
     private Integer expectedStatusMax = 399;
 
     @Column(name = "last_checked_at")
-    private LocalDateTime lastCheckedAt;
+    private Instant lastCheckedAt;
 
     @Column(name = "next_check_at")
-    private LocalDateTime nextCheckAt;
+    private Instant nextCheckAt;
 
     @Column(name = "last_success_at")
-    private LocalDateTime lastSuccessAt;
+    private Instant lastSuccessAt;
 
     @Column(name = "last_response_time_ms")
     private Long lastResponseTimeMs;
@@ -63,19 +63,19 @@ public class Monitor {
     private Integer consecutiveSuccesses = 0;
 
     @Column(name = "first_failure_at")
-    private LocalDateTime firstFailureAt;
+    private Instant firstFailureAt;
 
     @Column(name = "check_lease_token")
     private UUID checkLeaseToken;
 
     @Column(name = "check_lease_until")
-    private LocalDateTime checkLeaseUntil;
+    private Instant checkLeaseUntil;
 
     @Column(name = "created_at", updatable = false, nullable = false)
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
     @Column(name = "updated_at", nullable = false)
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
 
     public Monitor() {
     }
@@ -83,10 +83,10 @@ public class Monitor {
     public Monitor(UUID id, UUID userId, String name, String url, String normalizedUrl, String status,
                    Boolean enabled, Integer checkIntervalSeconds, Integer timeoutSeconds,
                    Integer expectedStatusMin, Integer expectedStatusMax,
-                   LocalDateTime lastCheckedAt, LocalDateTime nextCheckAt, LocalDateTime lastSuccessAt,
+                   Instant lastCheckedAt, Instant nextCheckAt, Instant lastSuccessAt,
                    Long lastResponseTimeMs, Integer consecutiveFailures, Integer consecutiveSuccesses,
-                   LocalDateTime firstFailureAt, UUID checkLeaseToken, LocalDateTime checkLeaseUntil,
-                   LocalDateTime createdAt, LocalDateTime updatedAt) {
+                   Instant firstFailureAt, UUID checkLeaseToken, Instant checkLeaseUntil,
+                   Instant createdAt, Instant updatedAt) {
         this.id = id;
         this.userId = userId;
         this.name = name;
@@ -112,7 +112,7 @@ public class Monitor {
     }
 
     public static Monitor create(UUID userId, String name, String url) {
-        LocalDateTime now = LocalDateTime.now();
+        Instant now = Instant.now();
         return new Monitor(
             null,
             userId,
@@ -141,13 +141,13 @@ public class Monitor {
 
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
-        updatedAt = LocalDateTime.now();
+        createdAt = Instant.now();
+        updatedAt = Instant.now();
     }
 
     @PreUpdate
     protected void onUpdate() {
-        updatedAt = LocalDateTime.now();
+        updatedAt = Instant.now();
     }
 
     private static String normalizeUrl(String url) {
@@ -206,19 +206,19 @@ public class Monitor {
         this.status = status;
     }
 
-    public LocalDateTime getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
-    public LocalDateTime getUpdatedAt() {
+    public Instant getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(LocalDateTime updatedAt) {
+    public void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
     }
 
@@ -262,27 +262,27 @@ public class Monitor {
         this.expectedStatusMax = expectedStatusMax;
     }
 
-    public LocalDateTime getLastCheckedAt() {
+    public Instant getLastCheckedAt() {
         return lastCheckedAt;
     }
 
-    public void setLastCheckedAt(LocalDateTime lastCheckedAt) {
+    public void setLastCheckedAt(Instant lastCheckedAt) {
         this.lastCheckedAt = lastCheckedAt;
     }
 
-    public LocalDateTime getNextCheckAt() {
+    public Instant getNextCheckAt() {
         return nextCheckAt;
     }
 
-    public void setNextCheckAt(LocalDateTime nextCheckAt) {
+    public void setNextCheckAt(Instant nextCheckAt) {
         this.nextCheckAt = nextCheckAt;
     }
 
-    public LocalDateTime getLastSuccessAt() {
+    public Instant getLastSuccessAt() {
         return lastSuccessAt;
     }
 
-    public void setLastSuccessAt(LocalDateTime lastSuccessAt) {
+    public void setLastSuccessAt(Instant lastSuccessAt) {
         this.lastSuccessAt = lastSuccessAt;
     }
 
@@ -310,11 +310,11 @@ public class Monitor {
         this.consecutiveSuccesses = consecutiveSuccesses;
     }
 
-    public LocalDateTime getFirstFailureAt() {
+    public Instant getFirstFailureAt() {
         return firstFailureAt;
     }
 
-    public void setFirstFailureAt(LocalDateTime firstFailureAt) {
+    public void setFirstFailureAt(Instant firstFailureAt) {
         this.firstFailureAt = firstFailureAt;
     }
 
@@ -326,11 +326,11 @@ public class Monitor {
         this.checkLeaseToken = checkLeaseToken;
     }
 
-    public LocalDateTime getCheckLeaseUntil() {
+    public Instant getCheckLeaseUntil() {
         return checkLeaseUntil;
     }
 
-    public void setCheckLeaseUntil(LocalDateTime checkLeaseUntil) {
+    public void setCheckLeaseUntil(Instant checkLeaseUntil) {
         this.checkLeaseUntil = checkLeaseUntil;
     }
 

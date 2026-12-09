@@ -11,7 +11,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Service
 @ConditionalOnProperty(name = "monitoring.worker.enabled", havingValue = "true")
@@ -35,7 +35,7 @@ public class MonitoringCleanupService {
     public void cleanupOldChecks() {
         logger.info("Starting cleanup of old monitor checks");
 
-        LocalDateTime cutoffDate = LocalDateTime.now().minusDays(retentionDays);
+        Instant cutoffDate = Instant.now().minusSeconds(retentionDays * 24 * 60 * 60);
         int totalDeleted = 0;
 
         while (true) {

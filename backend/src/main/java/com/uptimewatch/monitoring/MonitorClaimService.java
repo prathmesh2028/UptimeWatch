@@ -8,7 +8,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -28,8 +28,8 @@ public class MonitorClaimService {
 
     @Transactional
     public List<Monitor> claimDueMonitors(int batchSize) {
-        LocalDateTime now = LocalDateTime.now();
-        LocalDateTime leaseExpiry = now.plusSeconds(leaseDurationSeconds);
+        Instant now = Instant.now();
+        Instant leaseExpiry = now.plusSeconds(leaseDurationSeconds);
 
         List<Monitor> dueMonitors = monitorRepository.findDueMonitorsWithLock(now);
 
@@ -69,7 +69,7 @@ public class MonitorClaimService {
 
     @Transactional
     public void cleanupExpiredLeases() {
-        LocalDateTime now = LocalDateTime.now();
+        Instant now = Instant.now();
         List<Monitor> monitors = monitorRepository.findDueMonitors(now);
 
         int cleanedCount = 0;
@@ -94,6 +94,6 @@ public class MonitorClaimService {
 
     @Transactional(readOnly = true)
     public int getDueMonitorCount() {
-        return (int) monitorRepository.countDueMonitors(LocalDateTime.now());
+        return (int) monitorRepository.countDueMonitors(Instant.now());
     }
 }

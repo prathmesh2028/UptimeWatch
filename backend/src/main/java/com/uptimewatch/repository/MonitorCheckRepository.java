@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -22,16 +22,16 @@ public interface MonitorCheckRepository extends JpaRepository<MonitorCheck, UUID
     boolean existsByCheckRunId(UUID checkRunId);
 
     @Query("SELECT COUNT(mc) FROM MonitorCheck mc WHERE mc.userId = :userId AND mc.checkedAt >= :since")
-    long countByUserIdAndCheckedAtAfter(@Param("userId") UUID userId, @Param("since") LocalDateTime since);
+    long countByUserIdAndCheckedAtAfter(@Param("userId") UUID userId, @Param("since") Instant since);
 
     @Query("SELECT COUNT(mc) FROM MonitorCheck mc WHERE mc.userId = :userId AND mc.checkedAt >= :since AND mc.result = 'UP'")
-    long countSuccessfulByUserIdAndCheckedAtAfter(@Param("userId") UUID userId, @Param("since") LocalDateTime since);
+    long countSuccessfulByUserIdAndCheckedAtAfter(@Param("userId") UUID userId, @Param("since") Instant since);
 
     @Query("SELECT AVG(mc.responseTimeMs) FROM MonitorCheck mc WHERE mc.userId = :userId AND mc.checkedAt >= :since AND mc.result = 'UP' AND mc.responseTimeMs IS NOT NULL")
-    Long averageResponseTimeByUserIdAndCheckedAtAfter(@Param("userId") UUID userId, @Param("since") LocalDateTime since);
+    Long averageResponseTimeByUserIdAndCheckedAtAfter(@Param("userId") UUID userId, @Param("since") Instant since);
 
     @Query("SELECT mc FROM MonitorCheck mc WHERE mc.createdAt < :before ORDER BY mc.createdAt")
-    List<MonitorCheck> findOldChecksBefore(@Param("before") LocalDateTime before, Pageable pageable);
+    List<MonitorCheck> findOldChecksBefore(@Param("before") Instant before, Pageable pageable);
 
-    void deleteByCreatedAtBefore(LocalDateTime before);
+    void deleteByCreatedAtBefore(Instant before);
 }

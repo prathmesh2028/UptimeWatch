@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.Instant;
-import java.time.ZoneId;
 import java.util.Optional;
 
 @RestController
@@ -54,21 +53,14 @@ public class MonitoringDiagnosticsController {
 
         return ResponseEntity.ok(new MonitoringDiagnosticsResponse(
                 "RUNNING".equals(heartbeat.getStatus()) || "DEGRADED".equals(heartbeat.getStatus()),
-                toInstant(heartbeat.getLastHeartbeatAt()),
-                toInstant(heartbeat.getLastPollAt()),
-                toInstant(heartbeat.getLastCheckCompletedAt()),
+                heartbeat.getLastHeartbeatAt(),
+                heartbeat.getLastPollAt(),
+                heartbeat.getLastCheckCompletedAt(),
                 heartbeat.getEnabledMonitorsCount() != null ? heartbeat.getEnabledMonitorsCount() : 0,
                 heartbeat.getDueMonitorsCount() != null ? heartbeat.getDueMonitorsCount() : 0,
                 heartbeat.getLeasedMonitorsCount() != null ? heartbeat.getLeasedMonitorsCount() : 0,
                 heartbeat.getTotalChecksCompleted() != null ? heartbeat.getTotalChecksCompleted() : 0,
                 heartbeat.getTotalChecksFailed() != null ? heartbeat.getTotalChecksFailed() : 0
         ));
-    }
-
-    private Instant toInstant(java.time.LocalDateTime localDateTime) {
-        if (localDateTime == null) {
-            return null;
-        }
-        return localDateTime.atZone(ZoneId.systemDefault()).toInstant();
     }
 }

@@ -1,7 +1,7 @@
 package com.uptimewatch.entity;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 @Entity
@@ -23,19 +23,19 @@ public class WorkerHeartbeat {
     private String status = "STARTING";
 
     @Column(name = "started_at", nullable = false)
-    private LocalDateTime startedAt;
+    private Instant startedAt;
 
     @Column(name = "last_heartbeat_at", nullable = false)
-    private LocalDateTime lastHeartbeatAt;
+    private Instant lastHeartbeatAt;
 
     @Column(name = "last_poll_at")
-    private LocalDateTime lastPollAt;
+    private Instant lastPollAt;
 
     @Column(name = "last_claimed_at")
-    private LocalDateTime lastClaimedAt;
+    private Instant lastClaimedAt;
 
     @Column(name = "last_check_completed_at")
-    private LocalDateTime lastCheckCompletedAt;
+    private Instant lastCheckCompletedAt;
 
     @Column(name = "total_checks_completed")
     private Long totalChecksCompleted = 0L;
@@ -53,27 +53,27 @@ public class WorkerHeartbeat {
     private Integer leasedMonitorsCount = 0;
 
     @Column(name = "created_at", updatable = false, nullable = false)
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
     @Column(name = "updated_at", nullable = false)
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
 
     public WorkerHeartbeat() {
     }
 
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
-        updatedAt = LocalDateTime.now();
+        createdAt = Instant.now();
+        updatedAt = Instant.now();
     }
 
     @PreUpdate
     protected void onUpdate() {
-        updatedAt = LocalDateTime.now();
+        updatedAt = Instant.now();
     }
 
     public static WorkerHeartbeat create(String workerId, String instanceId) {
-        LocalDateTime now = LocalDateTime.now();
+        Instant now = Instant.now();
         WorkerHeartbeat heartbeat = new WorkerHeartbeat();
         heartbeat.setWorkerId(workerId);
         heartbeat.setInstanceId(instanceId);
@@ -115,43 +115,43 @@ public class WorkerHeartbeat {
         this.status = status;
     }
 
-    public LocalDateTime getStartedAt() {
+    public Instant getStartedAt() {
         return startedAt;
     }
 
-    public void setStartedAt(LocalDateTime startedAt) {
+    public void setStartedAt(Instant startedAt) {
         this.startedAt = startedAt;
     }
 
-    public LocalDateTime getLastHeartbeatAt() {
+    public Instant getLastHeartbeatAt() {
         return lastHeartbeatAt;
     }
 
-    public void setLastHeartbeatAt(LocalDateTime lastHeartbeatAt) {
+    public void setLastHeartbeatAt(Instant lastHeartbeatAt) {
         this.lastHeartbeatAt = lastHeartbeatAt;
     }
 
-    public LocalDateTime getLastPollAt() {
+    public Instant getLastPollAt() {
         return lastPollAt;
     }
 
-    public void setLastPollAt(LocalDateTime lastPollAt) {
+    public void setLastPollAt(Instant lastPollAt) {
         this.lastPollAt = lastPollAt;
     }
 
-    public LocalDateTime getLastClaimedAt() {
+    public Instant getLastClaimedAt() {
         return lastClaimedAt;
     }
 
-    public void setLastClaimedAt(LocalDateTime lastClaimedAt) {
+    public void setLastClaimedAt(Instant lastClaimedAt) {
         this.lastClaimedAt = lastClaimedAt;
     }
 
-    public LocalDateTime getLastCheckCompletedAt() {
+    public Instant getLastCheckCompletedAt() {
         return lastCheckCompletedAt;
     }
 
-    public void setLastCheckCompletedAt(LocalDateTime lastCheckCompletedAt) {
+    public void setLastCheckCompletedAt(Instant lastCheckCompletedAt) {
         this.lastCheckCompletedAt = lastCheckCompletedAt;
     }
 
@@ -195,19 +195,19 @@ public class WorkerHeartbeat {
         this.leasedMonitorsCount = leasedMonitorsCount;
     }
 
-    public LocalDateTime getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
-    public LocalDateTime getUpdatedAt() {
+    public Instant getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(LocalDateTime updatedAt) {
+    public void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
     }
 }

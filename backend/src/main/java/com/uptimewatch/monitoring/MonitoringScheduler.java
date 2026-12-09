@@ -11,7 +11,6 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -112,7 +111,7 @@ public class MonitoringScheduler {
     private void processMonitor(Monitor monitor) {
         UUID leaseToken = monitor.getCheckLeaseToken();
         UUID checkRunId = monitorExecutionService.generateCheckRunId();
-        LocalDateTime checkedAt = LocalDateTime.now();
+        Instant checkedAt = Instant.now();
 
         try {
             MonitoringResult result = monitorExecutionService.executeCheck(monitor);

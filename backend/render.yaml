@@ -1,5 +1,6 @@
 # Render Web Service Configuration - UptimeWatch API
-# This configuration runs both API and monitoring in the same process (free tier compatible)
+# This configuration runs the API only
+# Monitoring is handled by a separate Background Worker (see render-worker.yaml)
 
 services:
   - type: web
@@ -39,9 +40,13 @@ services:
       - key: SPRING_PROFILES_ACTIVE
         value: default
 
-      # IMPORTANT: Monitoring ENABLED in same process (free tier compatible)
+      # Set JVM timezone to UTC for consistent timestamp handling
+      - key: JAVA_OPTS
+        value: -Duser.timezone=UTC
+
+      # IMPORTANT: Monitoring DISABLED in API service (handled by separate worker)
       - key: MONITORING_WORKER_ENABLED
-        value: true
+        value: false
 
       # Monitoring Configuration (shared with worker)
       - key: MONITORING_POLL_INTERVAL_MS

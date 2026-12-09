@@ -2,7 +2,7 @@ package com.uptimewatch.entity;
 
 import com.uptimewatch.monitoring.CheckResult;
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 @Entity
@@ -23,10 +23,10 @@ public class MonitorCheck {
     private UUID checkRunId;
 
     @Column(name = "checked_at", nullable = false)
-    private LocalDateTime checkedAt;
+    private Instant checkedAt;
 
     @Column(name = "completed_at", nullable = false)
-    private LocalDateTime completedAt;
+    private Instant completedAt;
 
     @Column(name = "response_time_ms")
     private Long responseTimeMs;
@@ -44,15 +44,15 @@ public class MonitorCheck {
     private String errorMessage;
 
     @Column(name = "created_at", updatable = false, nullable = false)
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
     public MonitorCheck() {
     }
 
     public MonitorCheck(UUID id, UUID monitorId, UUID userId, UUID checkRunId,
-                       LocalDateTime checkedAt, LocalDateTime completedAt, Long responseTimeMs,
+                       Instant checkedAt, Instant completedAt, Long responseTimeMs,
                        Integer httpStatusCode, String result, String errorCode, String errorMessage,
-                       LocalDateTime createdAt) {
+                       Instant createdAt) {
         this.id = id;
         this.monitorId = monitorId;
         this.userId = userId;
@@ -68,7 +68,7 @@ public class MonitorCheck {
     }
 
     public static MonitorCheck create(UUID monitorId, UUID userId, UUID checkRunId,
-                                     LocalDateTime checkedAt, LocalDateTime completedAt,
+                                     Instant checkedAt, Instant completedAt,
                                      Long responseTimeMs, Integer httpStatusCode,
                                      CheckResult result, String errorCode, String errorMessage) {
         return new MonitorCheck(
@@ -83,13 +83,13 @@ public class MonitorCheck {
             result.name(),
             errorCode,
             errorMessage,
-            LocalDateTime.now()
+            Instant.now()
         );
     }
 
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
+        createdAt = Instant.now();
     }
 
     public UUID getId() {
@@ -124,19 +124,19 @@ public class MonitorCheck {
         this.checkRunId = checkRunId;
     }
 
-    public LocalDateTime getCheckedAt() {
+    public Instant getCheckedAt() {
         return checkedAt;
     }
 
-    public void setCheckedAt(LocalDateTime checkedAt) {
+    public void setCheckedAt(Instant checkedAt) {
         this.checkedAt = checkedAt;
     }
 
-    public LocalDateTime getCompletedAt() {
+    public Instant getCompletedAt() {
         return completedAt;
     }
 
-    public void setCompletedAt(LocalDateTime completedAt) {
+    public void setCompletedAt(Instant completedAt) {
         this.completedAt = completedAt;
     }
 
@@ -188,11 +188,11 @@ public class MonitorCheck {
         this.errorMessage = errorMessage;
     }
 
-    public LocalDateTime getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 }

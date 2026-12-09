@@ -9,7 +9,7 @@ import com.uptimewatch.repository.MonitorRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -48,7 +48,7 @@ public class MonitorService {
             monitor.setExpectedStatusMax(request.getExpectedStatusMax());
         }
 
-        monitor.setNextCheckAt(LocalDateTime.now());
+        monitor.setNextCheckAt(Instant.now());
 
         Monitor savedMonitor = monitorRepository.save(monitor);
 
@@ -141,7 +141,7 @@ public class MonitorService {
         monitor.setConsecutiveFailures(0);
         monitor.setConsecutiveSuccesses(0);
         monitor.setFirstFailureAt(null);
-        monitor.setNextCheckAt(LocalDateTime.now());
+        monitor.setNextCheckAt(Instant.now());
 
         Monitor updatedMonitor = monitorRepository.save(monitor);
 
@@ -157,7 +157,7 @@ public class MonitorService {
             throw new IllegalStateException("Cannot trigger check on a paused monitor");
         }
 
-        monitor.setNextCheckAt(LocalDateTime.now());
+        monitor.setNextCheckAt(Instant.now());
         monitorRepository.save(monitor);
     }
 
