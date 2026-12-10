@@ -6,9 +6,11 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
 
 /**
  * IN-MEMORY FALLBACK FOR DEVELOPMENT ONLY
@@ -62,5 +64,24 @@ public class InMemoryJwtSessionStore implements JwtSessionStore {
             return 0;
         }
         return java.time.Duration.between(now, expiresAt).getSeconds();
+    }
+
+    @Override
+    public void deleteAllSessionsForUser(UUID userId) {
+        sessions.entrySet().removeIf(entry -> {
+            boolean shouldRemove = userId.equals(entry.getValue().getUserId());
+            if (shouldRemove) {
+                logger.warn("Deleting IN-MEMORY session for user: userId={}", userId);
+            }
+            return shouldRemove;
+        });
+    }
+
+    @Override
+    public List<String> getAllSessionJtisForUser(UUID userId) {
+        return sessions.values().stream()
+                .filter(session -> userId.equals(session.getUserId()))
+                .map(JwtSession::getJti)
+                .collect(Collectors.toList());
     }
 }

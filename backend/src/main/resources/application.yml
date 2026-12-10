@@ -43,6 +43,23 @@ spring:
   redis:
     url: ${REDIS_URL:redis://localhost:6379}
 
+  # Mail configuration for email sending
+  mail:
+    enabled: ${APP_EMAIL_ENABLED:false}
+    host: ${APP_EMAIL_HOST:smtp.gmail.com}
+    port: ${APP_EMAIL_PORT:587}
+    username: ${APP_EMAIL_USERNAME}
+    password: ${APP_EMAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
 # JWT Configuration
 jwt:
   secret: ${UPTIMEWATCH_JWT_SECRET}

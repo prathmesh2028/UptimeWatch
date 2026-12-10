@@ -80,6 +80,18 @@ public class ActivityService {
         activityEventRepository.save(event);
     }
 
+    @Transactional
+    public void logActivity(UUID userId, UUID monitorId, String eventType, String monitorNameSnapshot, String message) {
+        ActivityEvent event = ActivityEvent.create(
+                userId,
+                monitorId,
+                eventType,
+                monitorNameSnapshot,
+                message
+        );
+        activityEventRepository.save(event);
+    }
+
     public List<ActivityEventResponse> getRecentActivity(UUID userId, int limit) {
         int actualLimit = Math.min(limit, 100);
         return activityEventRepository.findRecentByUserId(userId, actualLimit)

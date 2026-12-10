@@ -1,6 +1,7 @@
 package com.uptimewatch.session;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 public interface JwtSessionStore {
@@ -14,4 +15,8 @@ public interface JwtSessionStore {
     void deleteSession(String jti);
 
     long getTimeToLiveSeconds(Instant expiresAt);
+
+    void deleteAllSessionsForUser(UUID userId);
+
+    List<String> getAllSessionJtisForUser(UUID userId);
 }

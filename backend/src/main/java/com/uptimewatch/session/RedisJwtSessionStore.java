@@ -3,12 +3,17 @@ package com.uptimewatch.session;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.redis.core.Cursor;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.ScanOptions;
 import org.springframework.stereotype.Repository;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 @Repository
@@ -81,5 +86,49 @@ public class RedisJwtSessionStore implements JwtSessionStore {
             return 0;
         }
         return Duration.between(now, expiresAt).getSeconds();
+    }
+
+    @Override
+    public void deleteAllSessionsForUser(UUID userId) {
+        List<String> jtis = getAllSessionJtisForUser(userId);
+        if (!jtis.isEmpty()) {
+            List<String> keys = jtis.stream()
+                    .map(jti -> SESSION_KEY_PREFIX + jti)
+                    .toList();
+            Long deleted = redisTemplate.delete(keys);
+            logger.debug("Deleted {} Redis sessions for user: userId={}", deleted, userId);
+        }
+    }
+
+    @Override
+    public List<String> getAllSessionJtisForUser(UUID userId) {
+        List<String> jtis = new ArrayList<>();
+        ScanOptions options = ScanOptions.scanOptions()
+                .match(SESSION_KEY_PREFIX + "*")
+                .count(100)
+                .build();
+
+        try (Cursor<String> cursor = redisTemplate.scan(options)) {
+            while (cursor.hasNext()) {
+                String key = cursor.next();
+                Object value = redisTemplate.opsForValue().get(key);
+                if (value != null) {
+                    JwtSession session;
+                    if (value instanceof JwtSession) {
+                        session = (JwtSession) value;
+                    } else if (value instanceof Map) {
+                        session = objectMapper.convertValue(value, JwtSession.class);
+                    } else {
+                        continue;
+                    }
+                    if (userId.equals(session.getUserId())) {
+                        jtis.add(session.getJti());
+                    }
+                }
+            }
+        } catch (Exception e) {
+            logger.error("Error scanning Redis sessions for user: userId={}", userId, e);
+        }
+        return jtis;
     }
 }
