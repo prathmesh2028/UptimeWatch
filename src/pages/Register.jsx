@@ -116,7 +116,7 @@ const Register = () => {
   // Wait for the auth restoration check before deciding where to send the user.
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-navy-50 via-white to-electric-50 flex items-center justify-center">
+      <div className="min-h-screen bg-primary-50 flex items-center justify-center">
         <Spinner size="lg" />
       </div>
     )
@@ -128,180 +128,123 @@ const Register = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-navy-50 via-white to-electric-50 flex">
-      <div className="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div className="sm:mx-auto sm:w-full sm:max-w-md">
-          <div className="flex justify-center mb-8">
+    <div className="min-h-screen bg-primary-50 flex items-center justify-center px-4 py-12 sm:px-6">
+      <div className="w-full max-w-[440px]">
+        <div className="text-center mb-8">
+          <div className="flex justify-center mb-6">
             <Logo size="lg" />
           </div>
-
-          <h2 className="text-center text-3xl font-bold text-navy-900">
+          <h1 className="text-2xl font-bold text-primary tracking-tight">
             Create your account
-          </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
-            Start monitoring your websites with UptimeWatch
+          </h1>
+          <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+            Start monitoring your websites with UptimeWatch.
           </p>
         </div>
 
-        <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-          <div className="bg-white py-8 px-4 shadow-card rounded-xl sm:px-10">
-            <form className="space-y-5" onSubmit={handleSubmit}>
-              <Input
-                label="Full name"
-                type="text"
-                id="fullName"
-                name="fullName"
-                value={formData.fullName}
-                onChange={handleChange}
-                error={errors.fullName}
-                placeholder="John Doe"
-                required
-                autoComplete="name"
-              />
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-card p-6 sm:p-8">
+          <form className="space-y-5" onSubmit={handleSubmit}>
+            <Input
+              label="Full name"
+              type="text"
+              id="fullName"
+              name="fullName"
+              value={formData.fullName}
+              onChange={handleChange}
+              error={errors.fullName}
+              placeholder="John Doe"
+              required
+              autoComplete="name"
+            />
 
-              <Input
-                label="Email address"
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                error={errors.email}
-                placeholder="you@example.com"
-                required
-                autoComplete="email"
-              />
+            <Input
+              label="Email address"
+              type="email"
+              id="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              error={errors.email}
+              placeholder="you@example.com"
+              required
+              autoComplete="email"
+            />
 
-              <PasswordInput
-                label="Password"
-                id="password"
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
-                error={errors.password}
-                placeholder="••••••••"
-                showStrength
-                strength={passwordStrength}
-                required
-                autoComplete="new-password"
-                helperText="Must be at least 8 characters with uppercase, lowercase, number, and special character"
-              />
+            <PasswordInput
+              label="Password"
+              id="password"
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              error={errors.password}
+              placeholder="••••••••"
+              showStrength
+              strength={passwordStrength}
+              required
+              autoComplete="new-password"
+              helperText="Must be at least 8 characters with uppercase, lowercase, number, and special character"
+            />
 
-              <PasswordInput
-                label="Confirm password"
-                id="confirmPassword"
-                name="confirmPassword"
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                error={errors.confirmPassword}
-                placeholder="••••••••"
-                required
-                autoComplete="new-password"
-              />
+            <PasswordInput
+              label="Confirm password"
+              id="confirmPassword"
+              name="confirmPassword"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              error={errors.confirmPassword}
+              placeholder="••••••••"
+              required
+              autoComplete="new-password"
+            />
 
-              <Checkbox
-                id="accept-terms"
-                name="acceptTerms"
-                label={
-                  <span>
-                    I accept the{' '}
-                    <Link
-                      to="/terms"
-                      className="text-electric-600 hover:text-electric-500 transition-colors"
-                    >
-                      Terms and Conditions
-                    </Link>{' '}
-                    and{' '}
-                    <Link
-                      to="/privacy"
-                      className="text-electric-600 hover:text-electric-500 transition-colors"
-                    >
-                      Privacy Policy
-                    </Link>
-                  </span>
-                }
-                checked={formData.acceptTerms}
-                onChange={handleChange}
-                error={errors.acceptTerms}
-              />
-
-              <Button
-                type="submit"
-                variant="primary"
-                size="lg"
-                isLoading={isLoading || isWakingUp}
-                className="w-full"
-              >
-                {isLoading || isWakingUp ? 'Registering user...' : 'Create account'}
-              </Button>
-
-              <div className="text-center">
-                <span className="text-sm text-gray-600">
-                  Already have an account?{' '}
+            <Checkbox
+              id="accept-terms"
+              name="acceptTerms"
+              label={
+                <span>
+                  I accept the{' '}
                   <Link
-                    to="/login"
-                    className="font-medium text-electric-600 hover:text-electric-500 transition-colors"
+                    to="/terms"
+                    className="text-accent hover:text-accent-600 transition-colors"
                   >
-                    Sign in
+                    Terms and Conditions
+                  </Link>{' '}
+                  and{' '}
+                  <Link
+                    to="/privacy"
+                    className="text-accent hover:text-accent-600 transition-colors"
+                  >
+                    Privacy Policy
                   </Link>
                 </span>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
+              }
+              checked={formData.acceptTerms}
+              onChange={handleChange}
+              error={errors.acceptTerms}
+            />
 
-      <div className="hidden lg:flex lg:w-1/2 bg-navy-900 items-center justify-center p-12">
-        <div className="max-w-lg">
-          <h2 className="text-3xl font-bold text-white mb-6">
-            Why choose UptimeWatch?
-          </h2>
-          <div className="space-y-6">
-            <div className="text-white">
-              <h3 className="font-semibold text-lg mb-2">Instant Alerts</h3>
-              <p className="text-navy-300 text-sm">
-                Get notified immediately when your website goes down via email
-              </p>
-            </div>
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              isLoading={isLoading || isWakingUp}
+              className="w-full"
+            >
+              {isLoading || isWakingUp ? 'Registering user...' : 'Create account'}
+            </Button>
 
-            <div className="text-white">
-              <h3 className="font-semibold text-lg mb-2">99.9% Uptime Monitoring</h3>
-              <p className="text-navy-300 text-sm">
-                Our global monitoring network checks your websites every minute
-              </p>
+            <div className="text-center pt-2">
+              <span className="text-sm text-gray-600">
+                Already have an account?{' '}
+                <Link
+                  to="/login"
+                  className="font-medium text-accent hover:text-accent-600 transition-colors"
+                >
+                  Sign in
+                </Link>
+              </span>
             </div>
-
-            <div className="text-white">
-              <h3 className="font-semibold text-lg mb-2">Detailed Reports</h3>
-              <p className="text-navy-300 text-sm">
-                Access comprehensive uptime statistics and performance metrics
-              </p>
-            </div>
-
-            <div className="text-white">
-              <h3 className="font-semibold text-lg mb-2">Easy Integration</h3>
-              <p className="text-navy-300 text-sm">
-                Set up monitoring in seconds with our intuitive dashboard
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-12 p-6 bg-navy-800 rounded-xl">
-            <div className="grid grid-cols-3 gap-4 text-center">
-              <div>
-                <div className="text-3xl font-bold text-electric-400">99.9%</div>
-                <div className="text-navy-300 text-sm mt-1">Uptime</div>
-              </div>
-              <div>
-                <div className="text-3xl font-bold text-electric-400">1min</div>
-                <div className="text-navy-300 text-sm mt-1">Check Interval</div>
-              </div>
-              <div>
-                <div className="text-3xl font-bold text-electric-400">24/7</div>
-                <div className="text-navy-300 text-sm mt-1">Monitoring</div>
-              </div>
-            </div>
-          </div>
+          </form>
         </div>
       </div>
     </div>

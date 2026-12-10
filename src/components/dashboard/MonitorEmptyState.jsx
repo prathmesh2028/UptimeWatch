@@ -4,7 +4,7 @@ import Button from '../ui/Button'
 
 const MonitorEmptyState = ({ onAddMonitor }) => {
   return (
-    <div className="bg-white rounded-xl border border-gray-200 shadow-card">
+    <div className="bg-white rounded-xl border border-gray-200 shadow-card overflow-hidden">
       <div className="px-6 py-5 border-b border-gray-100">
         <h2 className="text-base font-semibold text-navy-900">Your Monitors</h2>
         <p className="mt-1 text-sm text-gray-500">

@@ -61,20 +61,20 @@ const ForgotPassword = () => {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-navy-50 via-white to-electric-50 flex items-center justify-center px-4">
-        <div className="max-w-md w-full">
-          <div className="bg-white py-8 px-4 shadow-card rounded-xl sm:px-10 text-center">
+      <div className="min-h-screen bg-primary-50 flex items-center justify-center px-4 py-12 sm:px-6">
+        <div className="w-full max-w-[440px]">
+          <div className="bg-white rounded-2xl border border-gray-200 shadow-card p-6 sm:p-8 text-center">
             <div className="flex justify-center mb-6">
-              <div className="p-4 bg-green-100 rounded-full">
-                <CheckCircle className="h-12 w-12 text-green-600" />
+              <div className="p-4 bg-success-50 rounded-full">
+                <CheckCircle className="h-12 w-12 text-success" />
               </div>
             </div>
-            <h2 className="text-2xl font-bold text-navy-900 mb-2">
+            <h2 className="text-2xl font-bold text-primary mb-2">
               Check your email
             </h2>
-            <p className="text-gray-600 mb-6">
+            <p className="text-gray-600 mb-4">
               We've sent a password reset link to{' '}
-              <span className="font-medium text-navy-900">{email}</span>
+              <span className="font-medium text-primary">{email}</span>
             </p>
             <p className="text-sm text-gray-500 mb-6">
               The link will expire in 24 hours. If you don't receive it, check your spam folder.
@@ -92,7 +92,7 @@ const ForgotPassword = () => {
             <div className="mt-4">
               <Link
                 to="/login"
-                className="inline-flex items-center text-sm text-electric-600 hover:text-electric-500 transition-colors"
+                className="inline-flex items-center text-sm text-accent hover:text-accent-600 transition-colors"
               >
                 <ArrowLeft className="h-4 w-4 mr-1" />
                 Back to login
@@ -105,25 +105,25 @@ const ForgotPassword = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-navy-50 via-white to-electric-50 flex items-center justify-center px-4">
-      <div className="max-w-md w-full">
-        <div className="sm:mx-auto sm:w-full mb-8">
+    <div className="min-h-screen bg-primary-50 flex items-center justify-center px-4 py-12 sm:px-6">
+      <div className="w-full max-w-[440px]">
+        <div className="text-center mb-8">
           <div className="flex justify-center mb-6">
             <Logo size="lg" />
           </div>
-          <h2 className="text-center text-3xl font-bold text-navy-900">
-            Reset your password
-          </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
-            Enter your email and we'll send you a reset link
+          <h1 className="text-2xl font-bold text-primary tracking-tight">
+            Forgot password?
+          </h1>
+          <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+            Enter your email and we'll send you a reset link.
           </p>
         </div>
 
-        <div className="bg-white py-8 px-4 shadow-card rounded-xl sm:px-10">
-          <form className="space-y-6" onSubmit={handleSubmit}>
-            <div className="flex justify-center mb-4">
-              <div className="p-3 bg-navy-100 rounded-full">
-                <Mail className="h-8 w-8 text-navy-600" />
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-card p-6 sm:p-8">
+          <form className="space-y-5" onSubmit={handleSubmit}>
+            <div className="flex justify-center mb-2">
+              <div className="p-3 bg-primary-100 rounded-full">
+                <Mail className="h-8 w-8 text-primary" />
               </div>
             </div>
 
@@ -150,10 +150,10 @@ const ForgotPassword = () => {
               Send reset link
             </Button>
 
-            <div className="text-center">
+            <div className="text-center pt-2">
               <Link
                 to="/login"
-                className="inline-flex items-center text-sm text-electric-600 hover:text-electric-500 transition-colors"
+                className="inline-flex items-center text-sm text-accent hover:text-accent-600 transition-colors"
               >
                 <ArrowLeft className="h-4 w-4 mr-1" />
                 Back to login

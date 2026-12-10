@@ -2,7 +2,7 @@ import React from 'react'
 
 const StatCard = ({ title, value, icon: Icon, hint, className = '' }) => {
   return (
-    <div className={`bg-white rounded-xl border border-gray-200 shadow-card p-5 ${className}`}>
+    <div className={`bg-white rounded-xl border border-gray-200 shadow-card hover:shadow-card-hover transition-shadow duration-200 p-6 ${className}`}>
       <div className="flex items-center justify-between">
         <span className="text-sm font-medium text-gray-500">{title}</span>
         {Icon && (

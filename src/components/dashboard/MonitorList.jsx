@@ -9,7 +9,7 @@ const MonitorList = ({ monitors, onAddMonitor, onEditMonitor, onDeleteMonitor, o
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 shadow-card">
+    <div className="bg-white rounded-xl border border-gray-200 shadow-card overflow-hidden">
       <div className="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
         <div>
           <h2 className="text-base font-semibold text-navy-900">Your Monitors</h2>
@@ -27,8 +27,8 @@ const MonitorList = ({ monitors, onAddMonitor, onEditMonitor, onDeleteMonitor, o
         </Button>
       </div>
 
-      <div className="p-4">
-        <div className="grid gap-3">
+      <div className="p-5">
+        <div className="grid gap-4">
           {monitors.map((monitor) => (
             <MonitorCard
               key={monitor.id}

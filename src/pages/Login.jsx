@@ -8,7 +8,6 @@ import PasswordInput from '../components/ui/PasswordInput'
 import Button from '../components/ui/Button'
 import Checkbox from '../components/ui/Checkbox'
 import Spinner from '../components/ui/Spinner'
-import { Activity, BarChart3, Clock, Shield } from 'lucide-react'
 
 const Login = () => {
   const { login, isAuthenticated, isLoading: authLoading, isWakingUp } = useAuth()
@@ -90,7 +89,7 @@ const Login = () => {
   // Wait for the auth restoration check before deciding where to send the user.
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-navy-50 via-white to-electric-50 flex items-center justify-center">
+      <div className="min-h-screen bg-primary-50 flex items-center justify-center">
         <Spinner size="lg" />
       </div>
     )
@@ -102,172 +101,88 @@ const Login = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-navy-50 via-white to-electric-50 flex">
-      <div className="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div className="sm:mx-auto sm:w-full sm:max-w-md">
-          <div className="flex justify-center mb-8">
+    <div className="min-h-screen bg-primary-50 flex items-center justify-center px-4 py-12 sm:px-6">
+      <div className="w-full max-w-[440px]">
+        <div className="text-center mb-8">
+          <div className="flex justify-center mb-6">
             <Logo size="lg" />
           </div>
-
-          <h2 className="text-center text-3xl font-bold text-navy-900">
-            Welcome back
-          </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
-            Sign in to your UptimeWatch account to monitor your websites
+          <h1 className="text-2xl font-bold text-primary tracking-tight">
+            Welcome back!
+          </h1>
+          <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+            Sign in to your UptimeWatch account to manage your website monitoring.
           </p>
         </div>
 
-        <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-          <div className="bg-white py-8 px-4 shadow-card rounded-xl sm:px-10">
-            <form className="space-y-6" onSubmit={handleSubmit}>
-              <Input
-                label="Email address"
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-card p-6 sm:p-8">
+          <form className="space-y-5" onSubmit={handleSubmit}>
+            <Input
+              label="Email address"
+              type="email"
+              id="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              error={errors.email}
+              placeholder="you@example.com"
+              required
+              autoComplete="email"
+            />
+
+            <PasswordInput
+              label="Password"
+              id="password"
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              error={errors.password}
+              placeholder="••••••••"
+              required
+              autoComplete="current-password"
+            />
+
+            <div className="flex items-center justify-between">
+              <Checkbox
+                id="remember-me"
+                name="rememberMe"
+                label="Remember me"
+                checked={formData.rememberMe}
                 onChange={handleChange}
-                error={errors.email}
-                placeholder="you@example.com"
-                required
-                autoComplete="email"
               />
 
-              <PasswordInput
-                label="Password"
-                id="password"
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
-                error={errors.password}
-                placeholder="••••••••"
-                required
-                autoComplete="current-password"
-              />
-
-              <div className="flex items-center justify-between">
-                <Checkbox
-                  id="remember-me"
-                  name="rememberMe"
-                  label="Remember me"
-                  checked={formData.rememberMe}
-                  onChange={handleChange}
-                />
-
-                <div className="text-sm">
-                  <Link
-                    to="/forgot-password"
-                    className="font-medium text-electric-600 hover:text-electric-500 transition-colors"
-                  >
-                    Forgot password?
-                  </Link>
-                </div>
-              </div>
-
-              <Button
-                type="submit"
-                variant="primary"
-                size="lg"
-                isLoading={isLoading || isWakingUp}
-                className="w-full"
-              >
-                {isLoading || isWakingUp ? 'Signing in...' : 'Sign in'}
-              </Button>
-
-              <div className="text-center">
-                <span className="text-sm text-gray-600">
-                  Don't have an account?{' '}
-                  <Link
-                    to="/register"
-                    className="font-medium text-electric-600 hover:text-electric-500 transition-colors"
-                  >
-                    Create one
-                  </Link>
-                </span>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-
-      <div className="hidden lg:flex lg:w-1/2 bg-navy-900 items-center justify-center p-12">
-        <div className="max-w-lg">
-          <div className="space-y-8">
-            <div className="flex items-center gap-4 text-white">
-              <div className="p-3 bg-navy-800 rounded-lg">
-                <Activity className="h-6 w-6 text-electric-400" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-lg">Real-time Monitoring</h3>
-                <p className="text-navy-300 text-sm">
-                  Monitor your websites 24/7 with instant alerts
-                </p>
+              <div className="text-sm">
+                <Link
+                  to="/forgot-password"
+                  className="font-medium text-accent hover:text-accent-600 transition-colors"
+                >
+                  Forgot password?
+                </Link>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 text-white">
-              <div className="p-3 bg-navy-800 rounded-lg">
-                <BarChart3 className="h-6 w-6 text-electric-400" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-lg">Detailed Analytics</h3>
-                <p className="text-navy-300 text-sm">
-                  Track uptime, response times, and performance metrics
-                </p>
-              </div>
-            </div>
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              isLoading={isLoading || isWakingUp}
+              className="w-full"
+            >
+              {isLoading || isWakingUp ? 'Signing in...' : 'Sign in'}
+            </Button>
 
-            <div className="flex items-center gap-4 text-white">
-              <div className="p-3 bg-navy-800 rounded-lg">
-                <Clock className="h-6 w-6 text-electric-400" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-lg">Uptime History</h3>
-                <p className="text-navy-300 text-sm">
-                  View historical data and downtime incidents
-                </p>
-              </div>
+            <div className="text-center pt-2">
+              <span className="text-sm text-gray-600">
+                Don't have an account?{' '}
+                <Link
+                  to="/register"
+                  className="font-medium text-accent hover:text-accent-600 transition-colors"
+                >
+                  Create one
+                </Link>
+              </span>
             </div>
-
-            <div className="flex items-center gap-4 text-white">
-              <div className="p-3 bg-navy-800 rounded-lg">
-                <Shield className="h-6 w-6 text-electric-400" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-lg">Email Notifications</h3>
-                <p className="text-navy-300 text-sm">
-                  Get instant alerts when your website goes down
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-12 p-6 bg-navy-800 rounded-xl">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="h-2 w-2 bg-green-400 rounded-full animate-pulse" />
-              <span className="text-green-400 font-medium text-sm">Live Monitoring</span>
-            </div>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between text-white">
-                <span className="text-sm">example.com</span>
-                <span className="text-xs px-2 py-1 bg-green-500/20 text-green-400 rounded-full">
-                  Online
-                </span>
-              </div>
-              <div className="flex items-center justify-between text-white">
-                <span className="text-sm">mysite.io</span>
-                <span className="text-xs px-2 py-1 bg-green-500/20 text-green-400 rounded-full">
-                  Online
-                </span>
-              </div>
-              <div className="flex items-center justify-between text-white">
-                <span className="text-sm">app.dev</span>
-                <span className="text-xs px-2 py-1 bg-green-500/20 text-green-400 rounded-full">
-                  Online
-                </span>
-              </div>
-            </div>
-          </div>
+          </form>
         </div>
       </div>
     </div>

@@ -44,7 +44,7 @@ const DashboardStats = ({ summary }) => {
   ]
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
       {stats.map((stat) => (
         <StatCard
           key={stat.key}

@@ -202,7 +202,7 @@ const Dashboard = () => {
 
         <DashboardStats summary={summary} />
 
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <div className="mt-8 grid grid-cols-1 xl:grid-cols-3 gap-6">
           <div className="xl:col-span-2">
             {monitors.length === 0 ? (
               <MonitorEmptyState onAddMonitor={() => setIsAddModalOpen(true)} />

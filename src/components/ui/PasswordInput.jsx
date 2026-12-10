@@ -16,11 +16,11 @@ const PasswordInput = ({
   const inputId = id || `password-${Math.random().toString(36).substr(2, 9)}`
 
   const getStrengthColor = (strength) => {
-    if (strength === 0) return 'bg-red-500'
+    if (strength === 0) return 'bg-error'
     if (strength === 1) return 'bg-orange-500'
     if (strength === 2) return 'bg-yellow-500'
-    if (strength === 3) return 'bg-green-400'
-    return 'bg-green-500'
+    if (strength === 3) return 'bg-success'
+    return 'bg-success'
   }
 
   const getStrengthLabel = (strength) => {
@@ -39,7 +39,7 @@ const PasswordInput = ({
           className="block text-sm font-medium text-gray-700 mb-1.5"
         >
           {label}
-          {required && <span className="text-red-500 ml-1">*</span>}
+          {required && <span className="text-error ml-1">*</span>}
         </label>
       )}
       <div className="relative">
@@ -47,11 +47,11 @@ const PasswordInput = ({
           id={inputId}
           type={showPassword ? 'text' : 'password'}
           className={`
-            w-full px-3.5 py-2.5 pr-10 rounded-lg border
-            ${error ? 'border-red-300 focus:border-red-500 focus:ring-red-500' : 'border-gray-300 focus:border-navy-500 focus:ring-navy-500'}
+            w-full px-4 py-2.5 pr-10 rounded-lg border
+            ${error ? 'border-error focus:border-error focus:ring-error' : 'border-gray-200 focus:border-accent focus:ring-accent'}
             focus:outline-none focus:ring-2 focus:ring-offset-0
-            shadow-input transition-colors duration-200
-            text-sm
+            text-sm text-gray-900 placeholder-gray-400
+            transition-all duration-200
             ${className}
           `}
           {...props}
@@ -85,7 +85,7 @@ const PasswordInput = ({
         </div>
       )}
       {error && (
-        <p className="mt-1.5 text-sm text-red-600">{error}</p>
+        <p className="mt-1.5 text-sm text-error">{error}</p>
       )}
       {helperText && !error && (
         <p className="mt-1.5 text-sm text-gray-500">{helperText}</p>

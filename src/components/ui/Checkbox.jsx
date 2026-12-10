@@ -21,9 +21,10 @@ const Checkbox = ({
           onChange={onChange}
           className={`
             w-4 h-4 rounded border-gray-300
-            text-navy-600 focus:ring-navy-500
-            ${error ? 'border-red-300 focus:ring-red-500' : ''}
+            text-accent focus:ring-accent focus:ring-2
+            ${error ? 'border-error focus:ring-error' : ''}
             cursor-pointer
+            transition-all duration-200
             ${className}
           `}
           {...props}
@@ -38,7 +39,7 @@ const Checkbox = ({
             {label}
           </label>
           {error && (
-            <p className="mt-0.5 text-red-600">{error}</p>
+            <p className="mt-0.5 text-error">{error}</p>
           )}
         </div>
       )}

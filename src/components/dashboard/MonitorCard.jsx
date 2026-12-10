@@ -61,8 +61,8 @@ const MonitorCard = ({ monitor, onEdit, onDelete, onView, onPause, onResume }) =
   }
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 hover:border-gray-300 transition-colors">
-      <div className="p-4">
+    <div className="bg-white rounded-lg border border-gray-200 hover:border-gray-300 hover:shadow-card-hover transition-all duration-200">
+      <div className="p-5">
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">

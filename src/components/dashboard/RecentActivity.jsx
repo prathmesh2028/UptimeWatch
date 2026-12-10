@@ -48,7 +48,7 @@ const RecentActivity = ({ activities = [], isLoading = false, onClearActivity })
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-xl border border-gray-200 shadow-card">
+      <div className="bg-white rounded-xl border border-gray-200 shadow-card overflow-hidden">
         <div className="px-6 py-5 border-b border-gray-100">
           <h2 className="text-base font-semibold text-navy-900">Recent Activity</h2>
         </div>
@@ -61,7 +61,7 @@ const RecentActivity = ({ activities = [], isLoading = false, onClearActivity })
 
   if (activities.length === 0) {
     return (
-      <div className="bg-white rounded-xl border border-gray-200 shadow-card">
+      <div className="bg-white rounded-xl border border-gray-200 shadow-card overflow-hidden">
         <div className="px-6 py-5 border-b border-gray-100">
           <h2 className="text-base font-semibold text-navy-900">Recent Activity</h2>
         </div>
@@ -80,7 +80,7 @@ const RecentActivity = ({ activities = [], isLoading = false, onClearActivity })
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 shadow-card">
+    <div className="bg-white rounded-xl border border-gray-200 shadow-card overflow-hidden">
       <div className="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
         <h2 className="text-base font-semibold text-navy-900">Recent Activity</h2>
         {onClearActivity && activities.length > 0 && (
@@ -95,8 +95,8 @@ const RecentActivity = ({ activities = [], isLoading = false, onClearActivity })
         )}
       </div>
 
-      <div className="px-6 py-4">
-        <div className="space-y-4">
+      <div className="px-6 py-5">
+        <div className="space-y-5">
           {activities.map((activity) => (
             <div key={activity.id} className="flex items-start gap-3">
               <div className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${getActivityIconBg(activity.type)}`}>
