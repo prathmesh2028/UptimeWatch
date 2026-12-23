@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: uptimewatch-backend
+  labels:
+    app: uptimewatch-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: uptimewatch-backend
+  template:
+    metadata:
+      labels:
+        app: uptimewatch-backend
+    spec:
+      containers:
+      - name: backend
+        image: uptimewatch-backend:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+        env:
+        - name: PORT
+          value: "8080"
+        # External services - from secrets
+        - name: SUPABASE_DB_URL
+          valueFrom:
+            secretKeyRef:
+              name: uptimewatch-secrets
+              key: supabase-db-url
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: uptimewatch-secrets
+              key: redis-url
+        - name: UPTIMEWATCH_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: uptimewatch-secrets
+              key: jwt-secret
+        # Configuration - from configmap
+        - name: MONITORING_WORKER_ENABLED
+          valueFrom:
+            configMapKeyRef:
+              name: uptimewatch-config
+              key: MONITORING_WORKER_ENABLED
+        - name: MONITORING_WORKER_CONCURRENCY
+          valueFrom:
+            configMapKeyRef:
+              name: uptimewatch-config
+              key: MONITORING_WORKER_CONCURRENCY
+        - name: MONITORING_CHECK_INTERVAL_DEFAULT
+          valueFrom:
+            configMapKeyRef:
+              name: uptimewatch-config
+              key: MONITORING_CHECK_INTERVAL_DEFAULT
+        - name: MONITORING_POLL_INTERVAL_MS
+          valueFrom:
+            configMapKeyRef:
+              name: uptimewatch-config
+              key: MONITORING_POLL_INTERVAL_MS
+        - name: APP_CORS_ALLOWED_ORIGINS
+          valueFrom:
+            configMapKeyRef:
+              name: uptimewatch-config
+              key: APP_CORS_ALLOWED_ORIGINS
+        - name: APP_COOKIE_SECURE
+          valueFrom:
+            configMapKeyRef:
+              name: uptimewatch-config
+              key: APP_COOKIE_SECURE
+        - name: APP_COOKIE_SAME_SITE
+          valueFrom:
+            configMapKeyRef:
+              name: uptimewatch-config
+              key: APP_COOKIE_SAME_SITE
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /api/health
+            port: 8080
+          initialDelaySeconds: 60
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 5

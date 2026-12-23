@@ -1,0 +1,21 @@
+# Network Policy to allow outbound traffic to external services
+# This allows backend pods to connect to Supabase and Redis
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: uptimewatch-backend-netpol
+spec:
+  podSelector:
+    matchLabels:
+      app: uptimewatch-backend
+  policyTypes:
+  - Egress
+  egress:
+  # Allow DNS resolution
+  - to:
+    - namespaceSelector: {}
+    ports:
+    - protocol: UDP
+      port: 53
+  # Allow outbound to any destination (for Supabase, Redis, and monitored websites)
+  - {}
