@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: backend
-        image: uptimewatch-backend:latest
+        image: prathmesh2028/uptimewatch-backend:v1.0
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8080
